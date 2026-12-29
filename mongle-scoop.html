@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
 <style>
-/* Layout: brand bar → hero (copy + flavor chips left, cone stage right; scoops stack with labels beside) → flavor grid → size/price table. Single warm-cream look. */
+/* Layout: brand bar → long scroll story with a sticky stage (cone left-center, flavor panel right; one scoop lands per scroll step, camera rides the stack, finale zooms out to the 31-scoop tower) → flavor index grid → size table. Single warm-cream look. */
 :root {
   --cream: #fff7ee;
   --cream-2: #ffeedd;
@@ -11,18 +11,13 @@
   --cocoa: #3d2219;
   --cocoa-soft: #7a5a4c;
   --berry: #e4507a;
-  --mint: #6fcfb8;
   --line: rgba(61,34,25,.14);
-  --display: "Jua", "BM Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --display: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --body: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   color-scheme: light;
 }
 body { background: var(--cream); color: var(--cocoa); font-family: var(--body); line-height: 1.6; }
-.wrap {
-  max-width: 1160px; margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--berry); outline-offset: 2px; }
@@ -32,112 +27,112 @@ a { color: inherit; }
 .brand i { width: 22px; height: 22px; border-radius: 50% 50% 46% 46%; background: radial-gradient(circle at 35% 30%, #ffd3df, var(--berry)); display: inline-block; }
 .nav nav { display: flex; gap: 20px; font-size: .92rem; }
 .nav nav a { text-decoration: none; color: var(--cocoa-soft); }
-.nav nav a:hover { color: var(--cocoa); }
 
-/* hero */
-.hero { position: relative; background: radial-gradient(120% 90% at 75% 100%, #ffe1ea 0%, var(--cream-2) 45%, var(--cream) 100%); border-block: 1px solid var(--line); overflow: hidden; }
-#cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
-.tags { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
-.hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px; min-height: 660px; }
-.copy { position: relative; z-index: 2; padding-block: 52px 36px; display: grid; gap: 18px; align-content: start; }
+/* scroll story */
+.story { position: relative; height: 2000vh; }
+.sticky { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden;
+  background: radial-gradient(90% 70% at 38% 100%, #ffe1ea 0%, var(--cream-2) 45%, var(--cream) 100%); border-block: 1px solid var(--line); }
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.intro, .finale { position: absolute; inset: 0; display: grid; align-content: center; pointer-events: none; }
+.intro .wrap, .finale .wrap { width: 100%; display: grid; gap: 14px; }
+.intro .wrap { justify-items: end; text-align: right; }
 .eyebrow { font-size: .8rem; letter-spacing: .14em; color: var(--berry); font-weight: 700; }
-.copy h1 { font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.12; }
-.copy p { margin: 0; color: var(--cocoa-soft); max-width: 44ch; }
-.chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 440px; }
-.chip {
-  display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; min-width: 0;
-  font: 1rem var(--body); color: var(--cocoa); text-align: left;
-  background: var(--paper); border: 1px solid var(--line); border-radius: 999px;
-  cursor: grab; touch-action: none; user-select: none; transition: transform .15s, box-shadow .15s;
-}
-.chip:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(61,34,25,.1); }
-.chip:active { cursor: grabbing; }
-.chip .sw { width: 28px; height: 28px; border-radius: 50%; flex: none; box-shadow: inset 0 -3px 0 rgba(0,0,0,.12); }
-.chip span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.order { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; max-width: 440px; }
-.order .sum { font-variant-numeric: tabular-nums; flex: 1 1 200px; min-width: 0; }
-.order .sum b { font-family: var(--display); font-weight: 400; font-size: 1.15rem; }
-.order .sum small { display: block; color: var(--cocoa-soft); }
-.btn { font: 1rem var(--display); border-radius: 999px; padding: 7px 14px; cursor: pointer; border: 1px solid var(--line); background: var(--cream); color: var(--cocoa); }
-.btn.primary { background: var(--berry); border-color: var(--berry); color: #fff; }
-.btn:disabled { opacity: .4; cursor: default; }
-.note { font-size: .85rem; color: var(--berry); min-height: 1.4em; }
-
-.stage { position: relative; z-index: 2; touch-action: none; cursor: grab; min-height: 600px; }
-.stage:active { cursor: grabbing; }
-.hint { position: absolute; top: 28px; left: 50%; transform: translateX(-50%); font-size: .9rem; color: var(--cocoa-soft); display: flex; align-items: center; gap: 6px; white-space: nowrap; transition: opacity .4s; pointer-events: none; }
-.hint .arrow { display: inline-block; animation: nudge 1.4s ease-in-out infinite; color: var(--berry); font-family: var(--display); font-size: 1.2rem; }
+.intro h1 { font-size: clamp(2.4rem, 7vw, 5.6rem); line-height: 1.02; }
+.intro h1 em { font-style: normal; color: var(--berry); }
+.intro p { margin: 0; color: var(--cocoa-soft); max-width: 34ch; }
+.cue { font-family: var(--display); color: var(--berry); display: inline-flex; gap: 8px; align-items: center; }
+.cue span { display: inline-block; animation: nudge 1.4s ease-in-out infinite; }
 @keyframes nudge { 0%,100% { transform: translateY(-3px); } 50% { transform: translateY(5px); } }
+.finale .wrap { justify-items: end; text-align: right; }
+.finale h2 { font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1.05; }
+.finale p { margin: 0; color: var(--cocoa-soft); max-width: 32ch; font-variant-numeric: tabular-nums; }
+.finale a { pointer-events: auto; font-family: var(--display); color: #fff; background: var(--berry); padding: 9px 18px; border-radius: 999px; text-decoration: none; }
 
-.tag { position: absolute; left: 0; top: 0; display: grid; gap: 1px; padding-left: 26px; opacity: 0; transition: opacity .35s; will-change: transform; }
-.tag::before { content: ""; position: absolute; left: 0; top: .72em; width: 18px; border-top: 2px dotted var(--cocoa-soft); opacity: .6; }
-.tag.show { opacity: 1; }
-.tag b { font-family: var(--display); font-weight: 400; font-size: 1.02rem; white-space: nowrap; line-height: 1.4; }
-.tag small { font-size: .78rem; color: var(--cocoa-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tag p { display: none; margin: 4px 0 0; font-size: .86rem; color: var(--cocoa); line-height: 1.45; max-width: 26ch; background: rgba(255,255,255,.85); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
-.tag.latest p { display: block; animation: rise .45s ease-out; }
-.tag.latest b { color: var(--berry); }
-@keyframes rise { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+.panel { position: absolute; left: 60%; right: max(16px, env(safe-area-inset-right, 0px)); top: 56%; transform: translateY(-50%); max-width: 400px; display: grid; gap: 10px; pointer-events: none; }
+.panel .no { font-family: var(--display); font-size: 1rem; color: var(--cocoa-soft); font-variant-numeric: tabular-nums; }
+.panel .no b { font-weight: 400; color: var(--berry); font-size: 1.6rem; }
+.panel h2 { font-size: clamp(1.8rem, 3.6vw, 3rem); line-height: 1.08; }
+.panel p { margin: 0; color: var(--cocoa); font-size: 1.02rem; max-width: 30ch; }
+.panel .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.panel .chips span { font-size: .8rem; padding: 3px 10px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--cocoa-soft); font-variant-numeric: tabular-nums; }
+.panel .chips span:first-child { color: #fff; border-color: transparent; }
+.panel.swap > * { animation: rise .45s cubic-bezier(.2,.8,.2,1) both; }
+.panel.swap > *:nth-child(2) { animation-delay: .04s; } .panel.swap > *:nth-child(3) { animation-delay: .08s; } .panel.swap > *:nth-child(4) { animation-delay: .12s; }
+@keyframes rise { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
 
-/* sections */
-section.block { padding-block: 72px 16px; }
+.rail { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); top: 50%; transform: translateY(-50%); display: grid; gap: 4px; }
+.rail i { width: 14px; height: 6px; border-radius: 3px; background: var(--line); transition: background .3s, width .3s; }
+.rail i.on { width: 22px; }
+
+/* index + sizes */
+section.block { padding-block: 80px 16px; }
 .head { display: grid; gap: 6px; margin-bottom: 28px; max-width: 60ch; }
 .head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .head p { margin: 0; color: var(--cocoa-soft); }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; }
-.flavor { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px 18px; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 14px; align-items: start; }
-.flavor canvas { width: 76px; height: 76px; grid-row: span 3; }
-.flavor h3 { font-size: 1.15rem; }
-.flavor p { margin: 0; font-size: .88rem; color: var(--cocoa-soft); }
-.flavor .meta { font-size: .78rem; color: var(--cocoa-soft); font-variant-numeric: tabular-nums; }
-.flavor button { grid-column: 2; justify-self: start; margin-top: 6px; font-size: .9rem; padding: 5px 12px; }
-
+.index { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 10px; }
+.index button { display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 6px; min-width: 0; text-align: left; font: .95rem var(--body); color: var(--cocoa); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.index button:hover { border-color: var(--berry); }
+.index canvas { width: 36px; height: 36px; flex: none; }
+.index b { font-weight: 400; font-family: var(--display); color: var(--cocoa-soft); font-variant-numeric: tabular-nums; font-size: .85rem; }
+.index span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tablebox { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 460px; }
 th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); }
 th { font-family: var(--display); font-weight: 400; font-size: .95rem; color: var(--cocoa-soft); }
 tr:last-child td { border-bottom: 0; }
-td.num { text-align: right; } th.num { text-align: right; }
+.num { text-align: right; }
 footer { padding-block: 64px 40px; color: var(--cocoa-soft); font-size: .82rem; }
 
-@media (max-width: 820px) {
-  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; }
-  .copy { padding-block: 36px 8px; }
-  .stage { min-height: 540px; }
+@media (max-width: 760px) {
   .nav nav { display: none; }
+  .panel { left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); transform: none; max-width: none;
+    background: rgba(255,255,255,.88); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; gap: 6px; }
+  .panel h2 { font-size: 1.6rem; }
+  .panel p { font-size: .92rem; max-width: none; }
+  .rail { display: none; }
+  .intro .wrap, .finale .wrap { justify-items: start; text-align: left; align-self: start; padding-block: 40px 0; }
+  .intro, .finale { align-content: start; }
 }
-@media (max-width: 420px) { .chip { font-size: .9rem; } .chip .sw { width: 24px; height: 24px; } }
-@media (prefers-reduced-motion: reduce) { .hint .arrow, .tag.latest p { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .cue span, .panel.swap > * { animation: none; } }
 </style>
 
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top" id="top"><i></i>몽글스쿱</a>
     <nav aria-label="페이지 메뉴">
-      <a href="#flavors">이달의 맛</a>
+      <a href="#story">31단 콘</a>
+      <a href="#flavors">맛 목록</a>
       <a href="#sizes">사이즈와 가격</a>
     </nav>
   </div>
 </header>
 
-<section class="hero" id="hero" aria-label="아이스크림 쌓기">
-  <canvas id="cv" aria-hidden="true"></canvas>
-  <div class="tags" id="tags"></div>
-  <div class="wrap hero-inner">
-    <div class="copy">
-      <span class="eyebrow">MONGLE SCOOP · 115g 한 스쿱</span>
-      <h1>내 콘은<br>내가 쌓는다</h1>
-      <p>맛을 골라 콘 위로 끌어다 놓거나, 콘 쪽에서 아래로 쓸어내려 보세요. 한 스쿱씩 쌓일 때마다 그 맛 이야기가 옆에 붙어요.</p>
-      <div class="chips" id="chips" aria-label="맛 고르기"></div>
-      <div class="order">
-        <div class="sum" aria-live="polite"><b id="sumName">더블 콘</b><small id="sumMeta">2스쿱 · 442kcal · 6,500원</small></div>
-        <button class="btn" id="undo" type="button">한 스쿱 빼기</button>
-        <button class="btn primary" id="fresh" type="button">새 콘</button>
+<section class="story" id="story" aria-label="스크롤하면 31가지 맛이 한 스쿱씩 쌓여요">
+  <div class="sticky">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="rail" id="rail" aria-hidden="true"></div>
+    <div class="intro" id="intro">
+      <div class="wrap">
+        <span class="eyebrow">MONGLE SCOOP · 31 FLAVORS</span>
+        <h1>서른한 번<br><em>쌓아 올린</em> 콘</h1>
+        <p>스크롤할 때마다 한 스쿱씩 떨어져요. 매장에서 매일 만드는 서른한 가지 맛을 하나씩 소개할게요.</p>
+        <span class="cue"><span>↓</span> 스크롤해서 쌓기</span>
       </div>
-      <div class="note" id="note"></div>
     </div>
-    <div class="stage" id="stage" aria-label="콘 놓는 자리. 위에서 아래로 드래그하면 다음 맛이 떨어져요">
-      <div class="hint" id="hint"><span class="arrow">↓</span> 아래로 드래그: <b id="nextName">민트 초코 칩</b></div>
+    <div class="panel" id="panel" aria-live="polite" hidden>
+      <div class="no"><b id="pNo">01</b> / 31</div>
+      <h2 id="pName"></h2>
+      <p id="pDesc"></p>
+      <div class="chips" id="pChips"></div>
+    </div>
+    <div class="finale" id="finale" hidden>
+      <div class="wrap">
+        <span class="eyebrow">31 / 31</span>
+        <h2>다 쌓았어요</h2>
+        <p id="fSum"></p>
+        <a href="#flavors">맛 목록 보기</a>
+      </div>
     </div>
   </div>
 </section>
@@ -145,10 +140,10 @@ footer { padding-block: 64px 40px; color: var(--cocoa-soft); font-size: .82rem; 
 <section class="block" id="flavors">
   <div class="wrap">
     <div class="head">
-      <h2>이달의 여덟 가지 맛</h2>
-      <p>매일 아침 매장에서 소량씩 만들어요. 열량은 한 스쿱(115g) 기준이에요.</p>
+      <h2>서른한 가지 맛</h2>
+      <p>맛을 누르면 그 맛이 쌓이는 순간으로 돌아가요. 열량은 한 스쿱(115g) 기준이에요.</p>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="index" id="index"></div>
   </div>
 </section>
 
@@ -156,7 +151,7 @@ footer { padding-block: 64px 40px; color: var(--cocoa-soft); font-size: .82rem; 
   <div class="wrap">
     <div class="head">
       <h2>사이즈와 가격</h2>
-      <p>콘과 컵 가격은 같아요. 네 스쿱부터는 한 스쿱에 3,000원씩 더해 최대 열 스쿱까지 쌓아 드려요.</p>
+      <p>콘과 컵 가격은 같아요. 네 스쿱부터는 한 스쿱에 3,000원씩 더해요.</p>
     </div>
     <div class="tablebox">
       <table>
@@ -178,19 +173,42 @@ footer { padding-block: 64px 40px; color: var(--cocoa-soft); font-size: .82rem; 
 
 <script>
 (() => {
-const FLAVORS = [
-  { id: 'vanilla', name: '바닐라 빈 크림', color: '#f7ecd2', dark: '#d6be8e', inc: 'specks', incColor: '#3b2a1e', kcal: 228, allergy: '우유, 계란', desc: '마다가스카르 바닐라 빈을 통째로 긁어 넣었어요.' },
-  { id: 'berry', name: '딸기 우유 구름', color: '#f7a9bd', dark: '#d76e8c', inc: 'fruit', incColor: '#c7254f', kcal: 214, allergy: '우유', desc: '설향 딸기 과육이 씹히는 분홍빛 우유 아이스크림.' },
-  { id: 'mint', name: '민트 초코 칩', color: '#a6e3d2', dark: '#5cb39b', inc: 'chips', incColor: '#3a2116', kcal: 246, allergy: '우유, 대두', desc: '시원한 페퍼민트에 다크초콜릿 칩을 듬뿍.' },
-  { id: 'cacao', name: '진한 카카오 72', color: '#7a4a35', dark: '#45261a', inc: 'specks', incColor: '#24130c', kcal: 262, allergy: '우유, 대두', desc: '카카오 72% 초콜릿으로 만든 쌉싸름한 맛.' },
-  { id: 'mango', name: '망고 패션 소르베', color: '#ffc14a', dark: '#e48d12', inc: 'fruit', incColor: '#f06a1c', kcal: 152, allergy: '없음', desc: '유지방 없이 과일만 갈아 만든 상큼한 소르베.' },
-  { id: 'sesame', name: '흑임자 라떼', color: '#a39b96', dark: '#6b625d', inc: 'specks', incColor: '#1b1817', kcal: 238, allergy: '우유, 참깨', desc: '볶은 흑임자를 맷돌에 갈아 고소함이 진해요.' },
-  { id: 'blue', name: '블루베리 요거트', color: '#bcaaeb', dark: '#8570c8', inc: 'swirl', incColor: '#5a3fa6', kcal: 198, allergy: '우유', desc: '그릭 요거트에 블루베리 잼을 결대로 섞었어요.' },
-  { id: 'caramel', name: '솔티 카라멜 리본', color: '#e3ad6e', dark: '#b37232', inc: 'ribbon', incColor: '#8a4a14', kcal: 255, allergy: '우유, 대두', desc: '천일염을 넣은 카라멜 시럽이 리본처럼 흘러요.' }
+// [name, color, dark, inclusion, inclusion color, kcal, base, allergy, desc]
+const RAW = [
+  ['바닐라 빈 크림', '#f7ecd2', '#d6be8e', 'specks', '#3b2a1e', 228, '우유', '우유, 계란', '바닐라 빈을 통째로 긁어 넣은 기본 중의 기본.'],
+  ['딸기 우유 구름', '#f7a9bd', '#d76e8c', 'fruit', '#c7254f', 214, '우유', '우유', '설향 딸기 과육이 씹히는 분홍빛 우유 맛.'],
+  ['민트 초코 칩', '#a6e3d2', '#5cb39b', 'chips', '#3a2116', 246, '우유', '우유, 대두', '시원한 페퍼민트에 다크초콜릿 칩을 듬뿍.'],
+  ['진한 카카오 72', '#7a4a35', '#45261a', 'specks', '#24130c', 262, '우유', '우유, 대두', '카카오 72% 초콜릿으로 만든 쌉싸름한 맛.'],
+  ['망고 패션 소르베', '#ffc14a', '#e48d12', 'fruit', '#f06a1c', 152, '소르베', '없음', '유지방 없이 과일만 갈아 만든 상큼함.'],
+  ['흑임자 라떼', '#a39b96', '#6b625d', 'specks', '#1b1817', 238, '우유', '우유, 참깨', '볶은 흑임자를 맷돌에 갈아 고소함이 진해요.'],
+  ['블루베리 요거트', '#bcaaeb', '#8570c8', 'swirl', '#5a3fa6', 198, '요거트', '우유', '그릭 요거트에 블루베리 잼을 결대로 섞었어요.'],
+  ['솔티 카라멜 리본', '#e3ad6e', '#b37232', 'ribbon', '#8a4a14', 255, '우유', '우유, 대두', '천일염 카라멜 시럽이 리본처럼 흘러요.'],
+  ['제주 말차', '#9cc27a', '#5f8a3e', 'specks', '#3d5a22', 220, '우유', '우유', '제주 첫물 찻잎을 곱게 갈아 쌉싸름하고 진해요.'],
+  ['유자 셔벗', '#fde27a', '#e2b52c', 'fruit', '#f2a516', 160, '셔벗', '우유', '고흥 유자 껍질까지 넣어 향이 오래 남아요.'],
+  ['인절미 콩고물', '#e8cf98', '#b8954f', 'specks', '#8a6a32', 240, '우유', '우유, 대두', '볶은 콩가루와 쫀득한 떡 조각이 들어 있어요.'],
+  ['군고구마 라떼', '#eab27c', '#c27a3e', 'swirl', '#8a4a2a', 232, '우유', '우유', '장작에 구운 호박고구마를 으깨 넣었어요.'],
+  ['강화 쑥 크림', '#b9c9a0', '#7f9466', 'specks', '#4c5e38', 216, '우유', '우유', '봄에 딴 강화 쑥으로 만든 은은한 풀 향.'],
+  ['복숭아 요거트', '#ffc8b0', '#e9937a', 'fruit', '#f07a5c', 196, '요거트', '우유, 복숭아', '백도 과육을 큼직하게 썰어 넣었어요.'],
+  ['피스타치오', '#c9d89a', '#8ea15a', 'chips', '#7a5a3a', 268, '우유', '우유, 견과류', '구운 피스타치오 페이스트에 굵은 조각까지.'],
+  ['쿠키 앤 크림', '#efe9e0', '#c7bba8', 'chips', '#2a2220', 252, '우유', '우유, 밀, 대두', '바삭한 코코아 쿠키를 부숴 섞었어요.'],
+  ['블랙체리 소르베', '#c2334d', '#7f1830', 'specks', '#4a0d1b', 158, '소르베', '없음', '씨를 뺀 블랙체리를 졸여 진하고 새콤해요.'],
+  ['땅콩버터 크런치', '#d7a466', '#a26e32', 'chips', '#6b4216', 278, '우유', '우유, 땅콩', '굵게 간 땅콩버터와 고소한 크런치 조각.'],
+  ['레몬 치즈 타르트', '#fbeeb0', '#dcc46a', 'swirl', '#c99a3a', 244, '우유', '우유, 밀, 계란', '크림치즈에 레몬 커드와 타르트 부스러기를.'],
+  ['홍차 밀크티', '#c9a283', '#956a4c', 'swirl', '#6a4228', 226, '우유', '우유', '아삼 찻잎을 우유에 하룻밤 우려 만들었어요.'],
+  ['수박 화채', '#ff8a8a', '#d9505a', 'chips', '#1a1a1a', 150, '셔벗', '없음', '초코 씨앗이 박힌 시원한 여름 수박 맛.'],
+  ['꿀 호떡', '#d9a35c', '#a26a28', 'ribbon', '#6e3a10', 270, '우유', '우유, 밀, 견과류', '흑설탕 시나몬 시럽에 씨앗 조각을 뿌렸어요.'],
+  ['코코넛 라임', '#f4f6ee', '#c9d1bd', 'specks', '#7dbb4a', 210, '우유', '우유', '코코넛 밀크에 라임 제스트를 갈아 넣었어요.'],
+  ['라즈베리 초코', '#b8476b', '#7d2440', 'chips', '#2c1410', 248, '우유', '우유, 대두', '새콤한 라즈베리에 초콜릿 조각을 섞었어요.'],
+  ['바나나 우유', '#fbe7a0', '#e1c35a', 'swirl', '#d9b64a', 222, '우유', '우유', '잘 익은 바나나를 갈아 넣은 목욕탕 맛.'],
+  ['에스프레소 빈', '#8a5a3c', '#5a3420', 'specks', '#2a160c', 234, '우유', '우유', '갓 내린 에스프레소와 원두 가루가 씹혀요.'],
+  ['밤 몽블랑', '#c79a72', '#916844', 'swirl', '#6a4a2c', 246, '우유', '우유', '공주 밤을 체에 내려 부드럽게 만들었어요.'],
+  ['오미자 소르베', '#e45b6f', '#a82d45', 'fruit', '#8f1f37', 148, '소르베', '없음', '문경 오미자로 다섯 가지 맛이 차례로 와요.'],
+  ['우베 코코넛', '#9b7ad0', '#6a4aa3', 'specks', '#f0e6ff', 230, '우유', '우유', '보랏빛 우베 참마에 코코넛 플레이크를.'],
+  ['샤인 청포도 요거트', '#c8e6a0', '#8cbc5a', 'fruit', '#6ea23a', 194, '요거트', '우유', '청포도 알을 반으로 갈라 통째로 넣었어요.'],
+  ['브라우니 퍼지', '#5a3426', '#2e1810', 'chips', '#1a0c06', 285, '우유', '우유, 밀, 계란, 대두', '꾸덕한 브라우니 덩어리로 마무리하는 맛.']
 ];
-const MAX = 10;
-const won = n => n.toLocaleString('ko-KR') + '원';
-const price = n => n ? 3500 + 3000 * (n - 1) : 0;
+const F = RAW.map(([name, color, dark, inc, incColor, kcal, base, allergy, desc]) => ({ name, color, dark, inc, incColor, kcal, base, allergy, desc }));
+const N = F.length;
 
 /* ---------- drawing ---------- */
 function mix(hex, to, a) {
@@ -200,15 +218,11 @@ function mix(hex, to, a) {
 }
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function scoopPath(c, r) {
-  c.beginPath();
-  c.moveTo(-r, r * .22);
+  c.beginPath(); c.moveTo(-r, r * .22);
   c.bezierCurveTo(-r * 1.04, -r * .62, -r * .58, -r * .98, 0, -r * .98);
   c.bezierCurveTo(r * .58, -r * .98, r * 1.04, -r * .62, r, r * .22);
   const n = 7, w = 2 * r / n;
-  for (let i = 0; i < n; i++) {
-    const cx = r - w * (i + .5), ex = r - w * (i + 1);
-    c.quadraticCurveTo(cx, r * .22 + r * (i % 2 ? .3 : .22), ex, r * .22);
-  }
+  for (let i = 0; i < n; i++) c.quadraticCurveTo(r - w * (i + .5), r * .22 + r * (i % 2 ? .3 : .22), r - w * (i + 1), r * .22);
   c.closePath();
 }
 function drawScoop(c, x, y, r, f, seed, sq = 0) {
@@ -224,8 +238,8 @@ function drawScoop(c, x, y, r, f, seed, sq = 0) {
   const pt = () => { const a = R() * 6.3, d = Math.sqrt(R()) * r * .82; return [Math.cos(a) * d, Math.sin(a) * d * .9 - r * .2]; };
   c.fillStyle = f.incColor; c.strokeStyle = f.incColor; c.lineCap = 'round';
   if (f.inc === 'chips') for (let i = 0; i < 11; i++) {
-    const [px, py] = pt(), s = r * (.06 + R() * .07), a = R() * 3;
-    c.save(); c.translate(px, py); c.rotate(a); c.beginPath(); c.moveTo(-s, -s * .6); c.lineTo(s, -s * .9); c.lineTo(s * .8, s * .7); c.lineTo(-s * .9, s * .5); c.closePath(); c.fill(); c.restore();
+    const [px, py] = pt(), s = r * (.06 + R() * .07);
+    c.save(); c.translate(px, py); c.rotate(R() * 3); c.beginPath(); c.moveTo(-s, -s * .6); c.lineTo(s, -s * .9); c.lineTo(s * .8, s * .7); c.lineTo(-s * .9, s * .5); c.closePath(); c.fill(); c.restore();
   }
   if (f.inc === 'specks') for (let i = 0; i < 55; i++) { const [px, py] = pt(); c.globalAlpha = .5 + R() * .5; c.beginPath(); c.arc(px, py, r * (.012 + R() * .018), 0, 6.3); c.fill(); }
   if (f.inc === 'fruit') for (let i = 0; i < 8; i++) { const [px, py] = pt(); c.globalAlpha = .75; c.beginPath(); c.ellipse(px, py, r * (.06 + R() * .06), r * (.04 + R() * .05), R() * 3, 0, 6.3); c.fill(); }
@@ -246,179 +260,131 @@ function drawCone(c, r, h) {
   c.save(); c.clip(); c.strokeStyle = 'rgba(140,80,30,.45)'; c.lineWidth = 2;
   for (let i = -8; i <= 8; i++) { c.beginPath(); c.moveTo(i * r * .28 - h, top - 10); c.lineTo(i * r * .28 + h, top + h * 1.2); c.stroke(); c.beginPath(); c.moveTo(i * r * .28 + h, top - 10); c.lineTo(i * r * .28 - h, top + h * 1.2); c.stroke(); }
   c.restore();
-  c.fillStyle = '#d99145'; c.beginPath(); c.roundRect ? c.roundRect(-hw - 4, top - r * .14, hw * 2 + 8, r * .26, r * .1) : c.rect(-hw - 4, top - r * .14, hw * 2 + 8, r * .26); c.fill();
+  c.fillStyle = '#d99145'; c.beginPath(); c.rect(-hw - 4, top - r * .14, hw * 2 + 8, r * .26); c.fill();
   c.restore();
 }
 
-/* ---------- stage state ---------- */
-const hero = document.getElementById('hero'), stage = document.getElementById('stage'), cv = document.getElementById('cv'), ctx = cv.getContext('2d');
-const tagsEl = document.getElementById('tags');
+/* ---------- scroll stage ---------- */
+const story = document.getElementById('story'), cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const intro = document.getElementById('intro'), panel = document.getElementById('panel'), finale = document.getElementById('finale');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W = 0, H = 0, dpr = 1, R = 50, sx = 0, baseY = 0, topPad = 0, scale = 1, scaleT = 1, lean = 0, leanV = 0;
-let scoops = [], drag = null, nextIdx = 2, seedN = 7;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+let W = 0, H = 0, dpr = 1, R = 56, narrow = false, step = 400;
 const coneH = () => R * 2.3;
 const slotY = i => -coneH() - R * .3 - i * R * 1.12;
-const offset = i => lean * Math.pow(i + 1, 1.6) * 1.6;
+const wob = i => Math.sin(i * 1.7) * R * .07;
+const FINALE = 1.4;
 
 function layout() {
   dpr = Math.min(devicePixelRatio || 1, 2);
-  W = hero.clientWidth; H = hero.clientHeight;
+  const st = cv.parentElement;
+  W = st.clientWidth; H = st.clientHeight;
   cv.width = W * dpr; cv.height = H * dpr;
-  const hr = hero.getBoundingClientRect(), sr = stage.getBoundingClientRect();
-  const narrow = W < 820;
-  R = narrow ? 40 : 50;
-  sx = sr.left - hr.left + sr.width * (narrow ? .3 : .36);
-  baseY = sr.bottom - hr.top - (narrow ? 44 : 64);
-  topPad = sr.top - hr.top + 64;
-  fit(); scale = scaleT;
-}
-function fit() {
-  const n = Math.max(1, scoops.length);
-  const need = coneH() + R * .3 + (n - 1) * R * 1.12 + R * .95 + R * 1.5;
-  scaleT = Math.min(1, (baseY - topPad) / need);
+  narrow = W < 760;
+  R = narrow ? 42 : clamp(Math.min(W, H) * .075, 44, 64);
+  step = Math.max(260, innerHeight * .55);
+  story.style.height = `${(N + 1 + FINALE + .6) * step + H}px`;
 }
 
-function makeTag(f) {
-  const el = document.createElement('div'); el.className = 'tag';
-  el.innerHTML = `<b></b><small></small><p></p>`;
-  el.querySelector('b').textContent = f.name;
-  el.querySelector('small').textContent = `${f.kcal}kcal · 알레르기 ${f.allergy}`;
-  el.querySelector('p').textContent = f.desc;
-  tagsEl.append(el); return el;
+const rail = document.getElementById('rail');
+const ticks = F.map(f => { const i = document.createElement('i'); i.dataset.c = f.color; rail.append(i); return i; });
+let landed = -1, shown = -2;
+function setPanel(i) {
+  if (i === shown) return; shown = i;
+  if (i < 0) { panel.hidden = true; return; }
+  const f = F[i];
+  panel.hidden = false;
+  document.getElementById('pNo').textContent = String(i + 1).padStart(2, '0');
+  document.getElementById('pName').textContent = f.name;
+  document.getElementById('pDesc').textContent = f.desc;
+  const chips = document.getElementById('pChips'); chips.innerHTML = '';
+  [[f.base, f.dark], [`${f.kcal}kcal`], [`알레르기 ${f.allergy}`]].forEach(([t, bg]) => { const s = document.createElement('span'); s.textContent = t; if (bg) s.style.background = bg; chips.append(s); });
+  panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
 }
-function addScoop(f, px, py, instant) {
-  if (scoops.length >= MAX) { note(`콘이 열 스쿱까지만 버틸 수 있어요. 한 스쿱 빼거나 새 콘을 받아 주세요.`); return false; }
-  const i = scoops.length, target = slotY(i);
-  let x = 0, y = target - R * 3.2;
-  if (px != null) { x = (px - sx) / scale; y = (py - baseY) / scale; if (y > target - R * .6) y = target - R * 2.4; }
-  const s = { f, seed: seedN++ * 977, x, y, vy: 0, state: instant ? 'rest' : 'fall', sq: 0, sqv: 0, el: makeTag(f) };
-  if (instant) { s.x = 0; s.y = target; s.el.classList.add('show'); }
-  scoops.push(s); fit(); if (instant) refresh();
-  return true;
+function setRail(n) {
+  if (n === landed) return; landed = n;
+  ticks.forEach((t, i) => { t.classList.toggle('on', i < n); t.style.background = i < n ? t.dataset.c : ''; });
 }
-function land(s) {
-  s.state = 'rest'; s.y = slotY(scoops.indexOf(s)); s.sqv = Math.min(9, s.vy * .006);
-  leanV += (s.x > 0 ? 1 : -1) * Math.min(1.4, Math.abs(s.x) * .02 + .35) + (Math.random() - .5) * .4;
-  s.el.classList.add('show'); refresh();
-}
-function popScoop() {
-  const s = scoops.pop(); if (!s) return; s.el.remove(); fit(); refresh(); leanV += .3;
-}
-function refresh() {
-  const rest = scoops.filter(s => s.state === 'rest');
-  scoops.forEach(s => s.el.classList.toggle('latest', s === rest[rest.length - 1]));
-  const n = scoops.length, kcal = scoops.reduce((a, s) => a + s.f.kcal, 0);
-  const label = ['빈 콘', '싱글 콘', '더블 콘', '트리플 콘'][n] || `${n}단 타워 콘`;
-  document.getElementById('sumName').textContent = label;
-  document.getElementById('sumMeta').textContent = n ? `${n}스쿱 · ${kcal}kcal · ${won(price(n))}` : '맛을 골라 첫 스쿱을 올려 보세요';
-  document.getElementById('undo').disabled = !n;
-  if (n < MAX) note('');
-}
-let noteT = 0;
-function note(m) { const el = document.getElementById('note'); el.textContent = m; clearTimeout(noteT); if (m) noteT = setTimeout(() => el.textContent = '', 3200); }
-function setNext() { document.getElementById('nextName').textContent = FLAVORS[nextIdx % FLAVORS.length].name; }
+document.getElementById('fSum').textContent = `서른한 스쿱, 3,565g. 다 먹으면 ${F.reduce((a, f) => a + f.kcal, 0).toLocaleString('ko-KR')}kcal예요. 매장에서는 열 스쿱까지만 쌓아 드려요.`;
 
-/* ---------- loop ---------- */
-let last = performance.now();
+let ps = -1, last = performance.now(), sway = 0, prevPs = -1;
+function progress() { return -story.getBoundingClientRect().top / step - 1; }
+
 function frame(now) {
-  const dt = Math.min(.04, (now - last) / 1000); last = now;
-  scale += (scaleT - scale) * Math.min(1, dt * 5);
-  for (let i = 0; i < scoops.length; i++) {
-    const s = scoops[i], target = slotY(i);
-    if (s.state === 'fall') {
-      s.vy += 2800 * dt; s.y += s.vy * dt; s.x += (0 - s.x) * Math.min(1, dt * 9);
-      if (s.y >= target) land(s);
-    } else {
-      s.y += (target - s.y) * Math.min(1, dt * 12);
-      const a = -320 * s.sq - 18 * s.sqv; s.sqv += a * dt; s.sq += s.sqv * dt;
-    }
-  }
-  const la = -38 * lean - 4.2 * leanV; leanV += la * dt; lean += leanV * dt; lean = Math.max(-.7, Math.min(.7, lean));
-  if (reduce) { lean = 0; scoops.forEach(s => s.sq = 0); }
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const p = clamp(progress(), -1, N + FINALE + .6);
+  ps = reduce ? p : ps + (p - ps) * Math.min(1, dt * 9);
+  const vel = (ps - prevPs) / Math.max(dt, .001); prevPs = ps;
+  sway = reduce ? 0 : sway + (clamp(vel * 5, -26, 26) - sway) * Math.min(1, dt * 3);
+
+  const cur = clamp(ps, 0, N);
+  const fin = ease(clamp((ps - N - .1) / FINALE, 0, 1));
+  const sx = narrow ? W * .5 : W * .4;
+  const anchor1 = narrow ? H * .4 : H * .56;
+  const cam1 = slotY(clamp(cur - .55, 0, N - 1));
+  const towerTop = slotY(N - 1) - R, towerH = -towerTop + R * .5;
+  const fitS = Math.min(1, (narrow ? H * .5 : H * .8) / towerH);
+  const scale = lerp(1, fitS, fin);
+  const cam = lerp(cam1, towerTop / 2, fin), anchor = lerp(anchor1, narrow ? H * .62 : H * .5, fin);
+  const sxF = lerp(sx, narrow ? W * .5 : W * .34, fin);
+  const toScreen = wy => anchor + (wy - cam) * scale;
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-  ctx.save(); ctx.translate(sx, baseY); ctx.scale(scale, scale);
-  drawCone(ctx, R, coneH());
-  scoops.forEach((s, i) => drawScoop(ctx, s.x + offset(i), s.y, R, s.f, s.seed, s.sq));
-  if (drag && drag.active && scoops.length < MAX) {
-    const n = scoops.length; ctx.setLineDash([6, 6]); ctx.strokeStyle = 'rgba(228,80,122,.55)'; ctx.lineWidth = 2.5 / scale;
-    ctx.beginPath(); ctx.arc(offset(n), slotY(n), R * .9, 0, 6.3); ctx.stroke(); ctx.setLineDash([]);
+  ctx.save(); ctx.translate(sxF, anchor - cam * scale); ctx.scale(scale, scale);
+  if (toScreen(0) < H + R * 3) drawCone(ctx, R, coneH());
+  const worldTop = cam + (-R * 1.6 - anchor) / scale;
+  let lastLand = 0, connector = null;
+  for (let i = 0; i < N; i++) {
+    const t = clamp(ps - i, 0, 1);
+    if (t <= 0) break;
+    const slot = slotY(i);
+    let y = slot, sq = 0, xo = 0;
+    if (t < .6) { const u = t / .6; y = lerp(Math.min(worldTop, slot - R * 3), slot, u * u); xo = (1 - u) * R * .5 * (i % 2 ? 1 : -1); }
+    else { const u = (t - .6) / .4; sq = Math.sin(u * Math.PI * 2.4) * (1 - u) * .6; lastLand = i + 1; }
+    const x = wob(i) + xo + sway * clamp(1 - (cur - 1 - i) / 6, 0, 1) * (1 - fin);
+    const sy = toScreen(y);
+    if (sy > -R * 2 && sy < H + R * 2) drawScoop(ctx, x, y, R, F[i], i * 977 + 13, reduce ? 0 : sq);
+    if (t >= .6) connector = { x: x + R * 1.05, y };
   }
   ctx.restore();
-  if (drag && drag.active) {
-    ctx.save(); ctx.globalAlpha = .92; ctx.translate(drag.x, drag.y); ctx.scale(scale * 1.05, scale * 1.05);
-    drawScoop(ctx, 0, 0, R, drag.f, 99); ctx.restore();
+  setRail(lastLand);
+
+  const active = fin > .25 ? -1 : lastLand - 1;
+  setPanel(active);
+  if (active >= 0 && connector && !narrow) {
+    const x1 = sxF + connector.x * scale + 10, y1 = toScreen(connector.y), pr = panel.getBoundingClientRect(), cr = cv.getBoundingClientRect();
+    const x2 = pr.left - cr.left - 16, y2 = pr.top - cr.top + pr.height / 2;
+    if (x2 > x1 + 20) {
+      ctx.setLineDash([3, 6]); ctx.strokeStyle = 'rgba(122,90,76,.55)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.bezierCurveTo((x1 + x2) / 2, y1, (x1 + x2) / 2, y2, x2, y2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = F[active].dark; ctx.beginPath(); ctx.arc(x1, y1, 4, 0, 6.3); ctx.fill();
+    }
   }
-  scoops.forEach((s, i) => {
-    const x = sx + (offset(i) + R * 1.02) * scale + 10, y = baseY + s.y * scale;
-    s.el.style.transform = s.el.classList.contains('latest') ? `translate(${x}px, ${y}px) translateY(calc(-100% + 1.1em))` : `translate(${x}px, ${y}px) translateY(-.72em)`;
-    s.el.style.maxWidth = Math.max(120, W - x - 12) + 'px';
-  });
+  const io = clamp((-ps - .05) / .55, 0, 1);
+  intro.style.opacity = io; intro.style.transform = `translateY(${(1 - io) * -30}px)`; intro.hidden = io <= 0;
+  finale.hidden = fin <= 0; finale.style.opacity = clamp((fin - .3) / .5, 0, 1);
   requestAnimationFrame(frame);
 }
 
-/* ---------- input ---------- */
-const chipsEl = document.getElementById('chips');
-const xy = e => { const r = hero.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-function hideHint() { document.getElementById('hint').style.opacity = 0; }
-FLAVORS.forEach(f => {
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
-  b.innerHTML = `<span class="sw" style="background: radial-gradient(circle at 35% 30%, ${mix(f.color, '#ffffff', .5)}, ${f.color} 55%, ${f.dark})"></span><span></span>`;
-  b.lastChild.textContent = f.name;
-  b.setAttribute('aria-label', `${f.name} 한 스쿱 올리기`);
-  b.addEventListener('pointerdown', e => {
-    e.preventDefault(); b.setPointerCapture(e.pointerId);
-    const [x, y] = xy(e); drag = { f, src: 'chip', x0: x, y0: y, x, y, active: false };
-  });
-  b.addEventListener('click', e => { if (e.detail === 0) addScoop(f); });
-  chipsEl.append(b);
-});
-stage.addEventListener('pointerdown', e => {
-  stage.setPointerCapture(e.pointerId);
-  const [x, y] = xy(e); drag = { f: FLAVORS[nextIdx % FLAVORS.length], src: 'stage', x0: x, y0: y, x, y, active: false };
-});
-addEventListener('pointermove', e => {
-  if (!drag) return;
-  const [x, y] = xy(e); drag.x = x; drag.y = y;
-  if (drag.src === 'chip' && Math.hypot(x - drag.x0, y - drag.y0) > 6) drag.active = true;
-  if (drag.src === 'stage' && y - drag.y0 > 12) drag.active = true;
-});
-function release(e) {
-  if (!drag) return;
-  const d = drag; drag = null;
-  if (e.type === 'pointercancel') return;
-  if (d.src === 'chip') {
-    if (!d.active) { if (addScoop(d.f)) hideHint(); }
-    else if (d.y > 0 && d.y < H) { if (addScoop(d.f, d.x, d.y)) hideHint(); }
-  } else if (d.active && d.y - d.y0 > 50) {
-    if (addScoop(d.f, d.x, d.y)) { nextIdx++; setNext(); hideHint(); }
-  }
-}
-addEventListener('pointerup', release);
-addEventListener('pointercancel', release);
-document.getElementById('undo').addEventListener('click', popScoop);
-document.getElementById('fresh').addEventListener('click', () => { while (scoops.length) popScoop(); lean = 0; leanV = 0; });
-
-/* ---------- flavor grid ---------- */
-const grid = document.getElementById('grid');
-FLAVORS.forEach((f, k) => {
-  const card = document.createElement('article'); card.className = 'flavor';
-  const c = document.createElement('canvas'); c.width = 152; c.height = 152;
-  const cc = c.getContext('2d'); drawScoop(cc, 76, 84, 58, f, k * 31 + 5);
-  card.append(c);
-  card.insertAdjacentHTML('beforeend', `<h3></h3><p></p><span class="meta"></span><button class="btn" type="button">콘에 올리기</button>`);
-  card.querySelector('h3').textContent = f.name;
-  card.querySelector('p').textContent = f.desc;
-  card.querySelector('.meta').textContent = `${f.kcal}kcal · 알레르기 ${f.allergy}`;
-  card.querySelector('button').addEventListener('click', () => { if (addScoop(f)) { hideHint(); hero.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); } });
-  grid.append(card);
+/* ---------- index ---------- */
+const index = document.getElementById('index');
+F.forEach((f, i) => {
+  const b = document.createElement('button'); b.type = 'button';
+  const c = document.createElement('canvas'); c.width = 72; c.height = 72;
+  drawScoop(c.getContext('2d'), 36, 42, 28, f, i * 977 + 13);
+  const no = document.createElement('b'); no.textContent = String(i + 1).padStart(2, '0');
+  const s = document.createElement('span'); s.textContent = f.name;
+  b.append(c, no, s);
+  b.setAttribute('aria-label', `${i + 1}번 ${f.name}이 쌓이는 장면으로 이동`);
+  b.addEventListener('click', () => scrollTo({ top: story.offsetTop + (i + 1 + .75) * step, behavior: reduce ? 'auto' : 'smooth' }));
+  index.append(b);
 });
 
-new ResizeObserver(layout).observe(hero);
+addEventListener('resize', layout);
 layout();
-addScoop(FLAVORS[0], null, null, true);
-addScoop(FLAVORS[1], null, null, true);
-scale = scaleT; setNext(); refresh();
+ps = prevPs = clamp(progress(), -1, N + FINALE + .6);
 requestAnimationFrame(frame);
 })();
 </script>
