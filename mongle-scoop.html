@@ -1,108 +1,119 @@
 <title>몽글스쿱 아이스크림</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap">
 <style>
-/* Layout: brand bar → long scroll story with a sticky stage (cone left-center, flavor panel right; one scoop lands per scroll step, camera rides the stack, finale zooms out to the 31-scoop tower) → flavor index grid → size table. Single warm-cream look. */
+/* Layout: brand bar → long scroll story with a sticky stage (cone left-center, numbered flavor card right; one hand-scooped ball lands per scroll step, camera rides the stack, finale zooms out to the 31-scoop tower) → menu-card grid of all flavors → size table. Single blush-paper look. */
 :root {
-  --cream: #fff7ee;
-  --cream-2: #ffeedd;
-  --paper: #ffffff;
-  --cocoa: #3d2219;
-  --cocoa-soft: #7a5a4c;
-  --berry: #e4507a;
-  --line: rgba(61,34,25,.14);
-  --display: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --paper: #f7e7e3;
+  --paper-2: #f0d5d0;
+  --card: #fffaf8;
+  --ink: #4a2327;
+  --ink-soft: #8a5d5f;
+  --rose: #b9506a;
+  --line: rgba(74,35,39,.14);
+  --serif-en: "Playfair Display", Georgia, "Times New Roman", serif;
+  --display: "Gowun Batang", "Nanum Myeongjo", "AppleMyungjo", serif;
   --body: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   color-scheme: light;
 }
-body { background: var(--cream); color: var(--cocoa); font-family: var(--body); line-height: 1.6; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); line-height: 1.6; }
 .wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--berry); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+.en { font-family: var(--serif-en); letter-spacing: .16em; text-transform: uppercase; font-weight: 500; }
+.it { font-family: var(--serif-en); font-style: italic; letter-spacing: 0; text-transform: none; }
 
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
-.brand { font-family: var(--display); font-size: 1.5rem; text-decoration: none; display: flex; align-items: center; gap: 8px; }
-.brand i { width: 22px; height: 22px; border-radius: 50% 50% 46% 46%; background: radial-gradient(circle at 35% 30%, #ffd3df, var(--berry)); display: inline-block; }
-.nav nav { display: flex; gap: 20px; font-size: .92rem; }
-.nav nav a { text-decoration: none; color: var(--cocoa-soft); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+.brand { text-decoration: none; display: grid; line-height: 1.1; }
+.brand b { font-family: var(--display); font-size: 1.4rem; }
+.brand small { font-size: .62rem; color: var(--ink-soft); }
+.nav nav { display: flex; gap: 22px; font-size: .9rem; }
+.nav nav a { text-decoration: none; color: var(--ink-soft); }
+.nav nav a:hover { color: var(--ink); }
 
 /* scroll story */
 .story { position: relative; height: 2000vh; }
 .sticky { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden;
-  background: radial-gradient(90% 70% at 38% 100%, #ffe1ea 0%, var(--cream-2) 45%, var(--cream) 100%); border-block: 1px solid var(--line); }
+  background: radial-gradient(80% 65% at 40% 100%, #f3d0cf 0%, var(--paper-2) 40%, var(--paper) 100%); border-block: 1px solid var(--line); }
 #cv { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 .intro, .finale { position: absolute; inset: 0; display: grid; align-content: center; pointer-events: none; }
-.intro .wrap, .finale .wrap { width: 100%; display: grid; gap: 14px; }
-.intro .wrap { justify-items: end; text-align: right; }
-.eyebrow { font-size: .8rem; letter-spacing: .14em; color: var(--berry); font-weight: 700; }
-.intro h1 { font-size: clamp(2.4rem, 7vw, 5.6rem); line-height: 1.02; }
-.intro h1 em { font-style: normal; color: var(--berry); }
-.intro p { margin: 0; color: var(--cocoa-soft); max-width: 34ch; }
-.cue { font-family: var(--display); color: var(--berry); display: inline-flex; gap: 8px; align-items: center; }
-.cue span { display: inline-block; animation: nudge 1.4s ease-in-out infinite; }
+.intro .wrap, .finale .wrap { width: 100%; display: grid; gap: 14px; justify-items: end; text-align: right; }
+.kicker { font-size: .74rem; color: var(--rose); }
+.intro h1 { font-size: clamp(2.4rem, 6.6vw, 5.2rem); line-height: 1.08; }
+.intro h1 .it { color: var(--rose); font-weight: 400; display: block; font-size: .5em; margin-bottom: .2em; }
+.intro p { margin: 0; color: var(--ink-soft); max-width: 34ch; }
+.cue { color: var(--rose); display: inline-flex; gap: 8px; align-items: center; font-size: 1.05rem; }
+.cue span { display: inline-block; animation: nudge 1.4s ease-in-out infinite; font-style: normal; }
 @keyframes nudge { 0%,100% { transform: translateY(-3px); } 50% { transform: translateY(5px); } }
-.finale .wrap { justify-items: end; text-align: right; }
-.finale h2 { font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1.05; }
-.finale p { margin: 0; color: var(--cocoa-soft); max-width: 32ch; font-variant-numeric: tabular-nums; }
-.finale a { pointer-events: auto; font-family: var(--display); color: #fff; background: var(--berry); padding: 9px 18px; border-radius: 999px; text-decoration: none; }
+.finale h2 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.1; }
+.finale p { margin: 0; color: var(--ink-soft); max-width: 32ch; font-variant-numeric: tabular-nums; }
+.finale a { pointer-events: auto; color: var(--card); background: var(--rose); padding: 9px 20px; border-radius: 999px; text-decoration: none; font-family: var(--display); }
 
-.panel { position: absolute; left: 60%; right: max(16px, env(safe-area-inset-right, 0px)); top: 56%; transform: translateY(-50%); max-width: 400px; display: grid; gap: 10px; pointer-events: none; }
-.panel .no { font-family: var(--display); font-size: 1rem; color: var(--cocoa-soft); font-variant-numeric: tabular-nums; }
-.panel .no b { font-weight: 400; color: var(--berry); font-size: 1.6rem; }
-.panel h2 { font-size: clamp(1.8rem, 3.6vw, 3rem); line-height: 1.08; }
-.panel p { margin: 0; color: var(--cocoa); font-size: 1.02rem; max-width: 30ch; }
-.panel .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.panel .chips span { font-size: .8rem; padding: 3px 10px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--cocoa-soft); font-variant-numeric: tabular-nums; }
-.panel .chips span:first-child { color: #fff; border-color: transparent; }
-.panel.swap > * { animation: rise .45s cubic-bezier(.2,.8,.2,1) both; }
-.panel.swap > *:nth-child(2) { animation-delay: .04s; } .panel.swap > *:nth-child(3) { animation-delay: .08s; } .panel.swap > *:nth-child(4) { animation-delay: .12s; }
+.panel { position: absolute; left: 60%; right: max(16px, env(safe-area-inset-right, 0px)); top: 56%; transform: translateY(-50%); max-width: 400px; display: grid; gap: 8px; pointer-events: none; }
+.panel .no { font-size: .78rem; color: var(--rose); font-variant-numeric: tabular-nums lining-nums; }
+.panel .no b { font-family: var(--serif-en); font-size: 2.4rem; font-weight: 400; letter-spacing: 0; margin-right: 6px; vertical-align: -6px; }
+.panel .name-en { font-size: .82rem; color: var(--ink-soft); }
+.panel h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.12; }
+.panel .sub { color: var(--ink-soft); font-size: 1.02rem; }
+.panel p { margin: 0; font-size: 1rem; max-width: 30ch; }
+.panel .meta { font-size: .8rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; border-top: 1px solid var(--line); padding-top: 8px; max-width: 30ch; }
+.panel.swap > * { animation: rise .5s cubic-bezier(.2,.8,.2,1) both; }
+.panel.swap > *:nth-child(2) { animation-delay: .03s; } .panel.swap > *:nth-child(3) { animation-delay: .06s; }
+.panel.swap > *:nth-child(4) { animation-delay: .09s; } .panel.swap > *:nth-child(5) { animation-delay: .12s; } .panel.swap > *:nth-child(6) { animation-delay: .15s; }
 @keyframes rise { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
 
 .rail { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); top: 50%; transform: translateY(-50%); display: grid; gap: 4px; }
-.rail i { width: 14px; height: 6px; border-radius: 3px; background: var(--line); transition: background .3s, width .3s; }
+.rail i { width: 12px; height: 5px; border-radius: 3px; background: var(--line); transition: background .3s, width .3s; }
 .rail i.on { width: 22px; }
 
-/* index + sizes */
-section.block { padding-block: 80px 16px; }
-.head { display: grid; gap: 6px; margin-bottom: 28px; max-width: 60ch; }
-.head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
-.head p { margin: 0; color: var(--cocoa-soft); }
-.index { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 10px; }
-.index button { display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 6px; min-width: 0; text-align: left; font: .95rem var(--body); color: var(--cocoa); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
-.index button:hover { border-color: var(--berry); }
-.index canvas { width: 36px; height: 36px; flex: none; }
-.index b { font-weight: 400; font-family: var(--display); color: var(--cocoa-soft); font-variant-numeric: tabular-nums; font-size: .85rem; }
-.index span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tablebox { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; }
+/* menu grid */
+section.block { padding-block: 88px 16px; }
+.head { display: grid; gap: 6px; justify-items: center; text-align: center; margin-bottom: 36px; }
+.head .en { font-size: .74rem; color: var(--rose); }
+.head h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+.head p { margin: 0; color: var(--ink-soft); max-width: 48ch; }
+.menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 34px 20px; }
+.menu button { display: grid; justify-items: center; gap: 2px; text-align: center; background: none; border: 0; padding: 6px; cursor: pointer; color: var(--ink); font: inherit; border-radius: 14px; }
+.menu button:hover canvas { transform: translateY(-4px) rotate(-2deg); }
+.menu canvas { width: 150px; height: 130px; transition: transform .3s; }
+.menu .en { font-size: .7rem; color: var(--ink); }
+.menu .en b { font-weight: 400; color: var(--rose); margin-right: 4px; font-variant-numeric: lining-nums; }
+.menu .ko { font-family: var(--display); font-size: 1.05rem; }
+.menu .it { font-size: .85rem; color: var(--ink-soft); }
+.tablebox { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 460px; }
 th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); }
-th { font-family: var(--display); font-weight: 400; font-size: .95rem; color: var(--cocoa-soft); }
+th { font-family: var(--display); font-weight: 700; font-size: .95rem; color: var(--ink-soft); }
 tr:last-child td { border-bottom: 0; }
 .num { text-align: right; }
-footer { padding-block: 64px 40px; color: var(--cocoa-soft); font-size: .82rem; }
+footer { padding-block: 64px 40px; color: var(--ink-soft); font-size: .82rem; text-align: center; }
 
 @media (max-width: 760px) {
   .nav nav { display: none; }
   .panel { left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); transform: none; max-width: none;
-    background: rgba(255,255,255,.88); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; gap: 6px; }
-  .panel h2 { font-size: 1.6rem; }
+    background: rgba(255,250,248,.9); border: 1px solid var(--line); border-radius: 18px; padding: 12px 16px; gap: 4px; }
+  .panel .no b { font-size: 1.7rem; }
+  .panel h2 { font-size: 1.5rem; }
   .panel p { font-size: .92rem; max-width: none; }
+  .panel .meta { max-width: none; }
   .rail { display: none; }
-  .intro .wrap, .finale .wrap { justify-items: start; text-align: left; align-self: start; padding-block: 40px 0; }
   .intro, .finale { align-content: start; }
+  .intro .wrap, .finale .wrap { justify-items: start; text-align: left; padding-block: 40px 0; }
+  .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 8px; }
+  .menu canvas { width: 120px; height: 104px; }
 }
 @media (prefers-reduced-motion: reduce) { .cue span, .panel.swap > * { animation: none; } }
 </style>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" id="top"><i></i>몽글스쿱</a>
+    <a class="brand" href="#top" id="top"><b>몽글스쿱</b><small class="en">Mongle Scoop</small></a>
     <nav aria-label="페이지 메뉴">
       <a href="#story">31단 콘</a>
-      <a href="#flavors">맛 목록</a>
+      <a href="#flavors">메뉴</a>
       <a href="#sizes">사이즈와 가격</a>
     </nav>
   </div>
@@ -114,24 +125,26 @@ footer { padding-block: 64px 40px; color: var(--cocoa-soft); font-size: .82rem; 
     <div class="rail" id="rail" aria-hidden="true"></div>
     <div class="intro" id="intro">
       <div class="wrap">
-        <span class="eyebrow">MONGLE SCOOP · 31 FLAVORS</span>
-        <h1>서른한 번<br><em>쌓아 올린</em> 콘</h1>
-        <p>스크롤할 때마다 한 스쿱씩 떨어져요. 매장에서 매일 만드는 서른한 가지 맛을 하나씩 소개할게요.</p>
-        <span class="cue"><span>↓</span> 스크롤해서 쌓기</span>
+        <span class="kicker en">Hand scooped · 31 flavors</span>
+        <h1><span class="it">one scoop at a time</span>서른한 번<br>쌓아 올린 콘</h1>
+        <p>스크롤할 때마다 갓 퍼낸 한 스쿱이 떨어져요. 매장에서 매일 만드는 서른한 가지 맛을 하나씩 소개할게요.</p>
+        <span class="cue it"><span>↓</span> scroll to stack</span>
       </div>
     </div>
     <div class="panel" id="panel" aria-live="polite" hidden>
-      <div class="no"><b id="pNo">01</b> / 31</div>
+      <div class="no en"><b id="pNo">01</b>of 31</div>
+      <div class="name-en en" id="pEn"></div>
       <h2 id="pName"></h2>
+      <div class="sub it" id="pSub"></div>
       <p id="pDesc"></p>
-      <div class="chips" id="pChips"></div>
+      <div class="meta" id="pMeta"></div>
     </div>
     <div class="finale" id="finale" hidden>
       <div class="wrap">
-        <span class="eyebrow">31 / 31</span>
+        <span class="kicker en">31 of 31</span>
         <h2>다 쌓았어요</h2>
         <p id="fSum"></p>
-        <a href="#flavors">맛 목록 보기</a>
+        <a href="#flavors">메뉴 보기</a>
       </div>
     </div>
   </div>
@@ -140,16 +153,18 @@ footer { padding-block: 64px 40px; color: var(--cocoa-soft); font-size: .82rem; 
 <section class="block" id="flavors">
   <div class="wrap">
     <div class="head">
+      <span class="en">The Menu</span>
       <h2>서른한 가지 맛</h2>
       <p>맛을 누르면 그 맛이 쌓이는 순간으로 돌아가요. 열량은 한 스쿱(115g) 기준이에요.</p>
     </div>
-    <div class="index" id="index"></div>
+    <div class="menu" id="menu"></div>
   </div>
 </section>
 
 <section class="block" id="sizes">
   <div class="wrap">
     <div class="head">
+      <span class="en">Sizes</span>
       <h2>사이즈와 가격</h2>
       <p>콘과 컵 가격은 같아요. 네 스쿱부터는 한 스쿱에 3,000원씩 더해요.</p>
     </div>
@@ -173,94 +188,150 @@ footer { padding-block: 64px 40px; color: var(--cocoa-soft); font-size: .82rem; 
 
 <script>
 (() => {
-// [name, color, dark, inclusion, inclusion color, kcal, base, allergy, desc]
+// [ko, en, color, dark, inclusion, inclusion color, kcal, base, allergy, short note, desc]
 const RAW = [
-  ['바닐라 빈 크림', '#f7ecd2', '#d6be8e', 'specks', '#3b2a1e', 228, '우유', '우유, 계란', '바닐라 빈을 통째로 긁어 넣은 기본 중의 기본.'],
-  ['딸기 우유 구름', '#f7a9bd', '#d76e8c', 'fruit', '#c7254f', 214, '우유', '우유', '설향 딸기 과육이 씹히는 분홍빛 우유 맛.'],
-  ['민트 초코 칩', '#a6e3d2', '#5cb39b', 'chips', '#3a2116', 246, '우유', '우유, 대두', '시원한 페퍼민트에 다크초콜릿 칩을 듬뿍.'],
-  ['진한 카카오 72', '#7a4a35', '#45261a', 'specks', '#24130c', 262, '우유', '우유, 대두', '카카오 72% 초콜릿으로 만든 쌉싸름한 맛.'],
-  ['망고 패션 소르베', '#ffc14a', '#e48d12', 'fruit', '#f06a1c', 152, '소르베', '없음', '유지방 없이 과일만 갈아 만든 상큼함.'],
-  ['흑임자 라떼', '#a39b96', '#6b625d', 'specks', '#1b1817', 238, '우유', '우유, 참깨', '볶은 흑임자를 맷돌에 갈아 고소함이 진해요.'],
-  ['블루베리 요거트', '#bcaaeb', '#8570c8', 'swirl', '#5a3fa6', 198, '요거트', '우유', '그릭 요거트에 블루베리 잼을 결대로 섞었어요.'],
-  ['솔티 카라멜 리본', '#e3ad6e', '#b37232', 'ribbon', '#8a4a14', 255, '우유', '우유, 대두', '천일염 카라멜 시럽이 리본처럼 흘러요.'],
-  ['제주 말차', '#9cc27a', '#5f8a3e', 'specks', '#3d5a22', 220, '우유', '우유', '제주 첫물 찻잎을 곱게 갈아 쌉싸름하고 진해요.'],
-  ['유자 셔벗', '#fde27a', '#e2b52c', 'fruit', '#f2a516', 160, '셔벗', '우유', '고흥 유자 껍질까지 넣어 향이 오래 남아요.'],
-  ['인절미 콩고물', '#e8cf98', '#b8954f', 'specks', '#8a6a32', 240, '우유', '우유, 대두', '볶은 콩가루와 쫀득한 떡 조각이 들어 있어요.'],
-  ['군고구마 라떼', '#eab27c', '#c27a3e', 'swirl', '#8a4a2a', 232, '우유', '우유', '장작에 구운 호박고구마를 으깨 넣었어요.'],
-  ['강화 쑥 크림', '#b9c9a0', '#7f9466', 'specks', '#4c5e38', 216, '우유', '우유', '봄에 딴 강화 쑥으로 만든 은은한 풀 향.'],
-  ['복숭아 요거트', '#ffc8b0', '#e9937a', 'fruit', '#f07a5c', 196, '요거트', '우유, 복숭아', '백도 과육을 큼직하게 썰어 넣었어요.'],
-  ['피스타치오', '#c9d89a', '#8ea15a', 'chips', '#7a5a3a', 268, '우유', '우유, 견과류', '구운 피스타치오 페이스트에 굵은 조각까지.'],
-  ['쿠키 앤 크림', '#efe9e0', '#c7bba8', 'chips', '#2a2220', 252, '우유', '우유, 밀, 대두', '바삭한 코코아 쿠키를 부숴 섞었어요.'],
-  ['블랙체리 소르베', '#c2334d', '#7f1830', 'specks', '#4a0d1b', 158, '소르베', '없음', '씨를 뺀 블랙체리를 졸여 진하고 새콤해요.'],
-  ['땅콩버터 크런치', '#d7a466', '#a26e32', 'chips', '#6b4216', 278, '우유', '우유, 땅콩', '굵게 간 땅콩버터와 고소한 크런치 조각.'],
-  ['레몬 치즈 타르트', '#fbeeb0', '#dcc46a', 'swirl', '#c99a3a', 244, '우유', '우유, 밀, 계란', '크림치즈에 레몬 커드와 타르트 부스러기를.'],
-  ['홍차 밀크티', '#c9a283', '#956a4c', 'swirl', '#6a4228', 226, '우유', '우유', '아삼 찻잎을 우유에 하룻밤 우려 만들었어요.'],
-  ['수박 화채', '#ff8a8a', '#d9505a', 'chips', '#1a1a1a', 150, '셔벗', '없음', '초코 씨앗이 박힌 시원한 여름 수박 맛.'],
-  ['꿀 호떡', '#d9a35c', '#a26a28', 'ribbon', '#6e3a10', 270, '우유', '우유, 밀, 견과류', '흑설탕 시나몬 시럽에 씨앗 조각을 뿌렸어요.'],
-  ['코코넛 라임', '#f4f6ee', '#c9d1bd', 'specks', '#7dbb4a', 210, '우유', '우유', '코코넛 밀크에 라임 제스트를 갈아 넣었어요.'],
-  ['라즈베리 초코', '#b8476b', '#7d2440', 'chips', '#2c1410', 248, '우유', '우유, 대두', '새콤한 라즈베리에 초콜릿 조각을 섞었어요.'],
-  ['바나나 우유', '#fbe7a0', '#e1c35a', 'swirl', '#d9b64a', 222, '우유', '우유', '잘 익은 바나나를 갈아 넣은 목욕탕 맛.'],
-  ['에스프레소 빈', '#8a5a3c', '#5a3420', 'specks', '#2a160c', 234, '우유', '우유', '갓 내린 에스프레소와 원두 가루가 씹혀요.'],
-  ['밤 몽블랑', '#c79a72', '#916844', 'swirl', '#6a4a2c', 246, '우유', '우유', '공주 밤을 체에 내려 부드럽게 만들었어요.'],
-  ['오미자 소르베', '#e45b6f', '#a82d45', 'fruit', '#8f1f37', 148, '소르베', '없음', '문경 오미자로 다섯 가지 맛이 차례로 와요.'],
-  ['우베 코코넛', '#9b7ad0', '#6a4aa3', 'specks', '#f0e6ff', 230, '우유', '우유', '보랏빛 우베 참마에 코코넛 플레이크를.'],
-  ['샤인 청포도 요거트', '#c8e6a0', '#8cbc5a', 'fruit', '#6ea23a', 194, '요거트', '우유', '청포도 알을 반으로 갈라 통째로 넣었어요.'],
-  ['브라우니 퍼지', '#5a3426', '#2e1810', 'chips', '#1a0c06', 285, '우유', '우유, 밀, 계란, 대두', '꾸덕한 브라우니 덩어리로 마무리하는 맛.']
+  ['바닐라 빈 크림', 'Vanilla Bean Cream', '#f6ead0', '#d2b98a', 'specks', '#3b2a1e', 228, '우유', '우유, 계란', 'bean & cream', '바닐라 빈을 통째로 긁어 넣은 기본 중의 기본.'],
+  ['딸기 우유 구름', 'Strawberry Milk Cloud', '#f5b8c4', '#d27a90', 'swirl', '#c42a50', 214, '우유', '우유', 'berry & milk', '설향 딸기 과육이 씹히는 분홍빛 우유 맛.'],
+  ['민트 초코 칩', 'Mint Choco Chip', '#b4e2d3', '#6fb39d', 'chips', '#3a2116', 246, '우유', '우유, 대두', 'mint & cacao', '시원한 페퍼민트에 다크초콜릿 칩을 듬뿍.'],
+  ['진한 카카오 72', 'Dark Cacao 72', '#7a4a35', '#40231a', 'chips', '#2a150d', 262, '우유', '우유, 대두', 'deep & bitter', '카카오 72% 초콜릿으로 만든 쌉싸름한 맛.'],
+  ['망고 패션 소르베', 'Mango Passion Sorbet', '#ffc44f', '#e08d18', 'specks', '#c26a10', 152, '소르베', '없음', 'fruit & sun', '유지방 없이 과일만 갈아 만든 상큼함.'],
+  ['흑임자 라떼', 'Black Sesame Latte', '#a8a09b', '#6b625d', 'specks', '#1b1817', 238, '우유', '우유, 참깨', 'nutty & roasted', '볶은 흑임자를 맷돌에 갈아 고소함이 진해요.'],
+  ['블루베리 요거트', 'Blueberry Yogurt', '#e9dff0', '#b8a3cc', 'swirl', '#5a3a92', 198, '요거트', '우유', 'berry & tang', '그릭 요거트에 블루베리 잼을 결대로 섞었어요.'],
+  ['솔티 카라멜 리본', 'Salted Caramel Ribbon', '#f1dcc0', '#c99a68', 'ribbon', '#a8601e', 255, '우유', '우유, 대두', 'sweet & salty', '천일염 카라멜 시럽이 리본처럼 흘러요.'],
+  ['제주 말차', 'Jeju Matcha', '#a9c886', '#6a8f45', 'specks', '#3d5a22', 220, '우유', '우유', 'leaf & cream', '제주 첫물 찻잎을 곱게 갈아 쌉싸름하고 진해요.'],
+  ['유자 셔벗', 'Yuzu Sherbet', '#fbe38a', '#dcb33a', 'specks', '#e39a12', 160, '셔벗', '우유', 'zest & honey', '고흥 유자 껍질까지 넣어 향이 오래 남아요.'],
+  ['인절미 콩고물', 'Injeolmi Crumble', '#ead3a0', '#b8955a', 'chips', '#c9a464', 240, '우유', '우유, 대두', 'soybean & rice cake', '볶은 콩가루와 쫀득한 떡 조각이 들어 있어요.'],
+  ['군고구마 라떼', 'Roasted Sweet Potato', '#ecbc8a', '#c27f45', 'swirl', '#8a4a2a', 232, '우유', '우유', 'roasted & mellow', '장작에 구운 호박고구마를 으깨 넣었어요.'],
+  ['강화 쑥 크림', 'Mugwort Cream', '#c2cfa9', '#86996b', 'specks', '#4c5e38', 216, '우유', '우유', 'herb & spring', '봄에 딴 강화 쑥으로 만든 은은한 풀 향.'],
+  ['복숭아 요거트', 'Peach Yogurt', '#ffd2bd', '#e69a80', 'swirl', '#ee7a5a', 196, '요거트', '우유, 복숭아', 'peach & tang', '백도 과육을 큼직하게 썰어 넣었어요.'],
+  ['피스타치오', 'Pistachio', '#c7d69a', '#8aa05a', 'chips', '#6f8a3c', 268, '우유', '우유, 견과류', 'nut & butter', '구운 피스타치오 페이스트에 굵은 조각까지.'],
+  ['쿠키 앤 크림', 'Cookies & Cream', '#efe8dd', '#c4b8a6', 'chips', '#2a2220', 252, '우유', '우유, 밀, 대두', 'cookie & cream', '바삭한 코코아 쿠키를 부숴 섞었어요.'],
+  ['블랙체리 소르베', 'Black Cherry Sorbet', '#b8324c', '#73162c', 'specks', '#4a0d1b', 158, '소르베', '없음', 'dark & tart', '씨를 뺀 블랙체리를 졸여 진하고 새콤해요.'],
+  ['땅콩버터 크런치', 'Peanut Butter Crunch', '#d9aa6e', '#a26e32', 'chips', '#7a4c1c', 278, '우유', '우유, 땅콩', 'crunch & roast', '굵게 간 땅콩버터와 고소한 크런치 조각.'],
+  ['레몬 치즈 타르트', 'Lemon Cheese Tart', '#fbf0bd', '#d9c472', 'ribbon', '#e0b83a', 244, '우유', '우유, 밀, 계란', 'lemon & cheese', '크림치즈에 레몬 커드와 타르트 부스러기를.'],
+  ['홍차 밀크티', 'Royal Milk Tea', '#cfab8c', '#956a4c', 'specks', '#5a3420', 226, '우유', '우유', 'tea & milk', '아삼 찻잎을 우유에 하룻밤 우려 만들었어요.'],
+  ['수박 화채', 'Watermelon Punch', '#ff8f8f', '#d4505a', 'chips', '#1a1a1a', 150, '셔벗', '없음', 'cool & juicy', '초코 씨앗이 박힌 시원한 여름 수박 맛.'],
+  ['꿀 호떡', 'Honey Hotteok', '#e2b778', '#a8702e', 'ribbon', '#7a3e12', 270, '우유', '우유, 밀, 견과류', 'cinnamon & sugar', '흑설탕 시나몬 시럽에 씨앗 조각을 뿌렸어요.'],
+  ['코코넛 라임', 'Coconut Lime', '#f6f6ee', '#cbd2bd', 'specks', '#7dbb4a', 210, '우유', '우유', 'coconut & zest', '코코넛 밀크에 라임 제스트를 갈아 넣었어요.'],
+  ['라즈베리 초코', 'Raspberry Chocolate', '#c45a7a', '#7d2440', 'chips', '#2c1410', 248, '우유', '우유, 대두', 'berry & cacao', '새콤한 라즈베리에 초콜릿 조각을 섞었어요.'],
+  ['바나나 우유', 'Banana Milk', '#fbe8a6', '#dfc160', 'swirl', '#d4ac3a', 222, '우유', '우유', 'banana & milk', '잘 익은 바나나를 갈아 넣은 목욕탕 맛.'],
+  ['에스프레소 빈', 'Espresso Bean', '#93634a', '#5a3420', 'specks', '#2a160c', 234, '우유', '우유', 'roast & crema', '갓 내린 에스프레소와 원두 가루가 씹혀요.'],
+  ['밤 몽블랑', 'Chestnut Mont Blanc', '#caa07a', '#916844', 'swirl', '#6a4a2c', 246, '우유', '우유', 'chestnut & cream', '공주 밤을 체에 내려 부드럽게 만들었어요.'],
+  ['오미자 소르베', 'Omija Sorbet', '#e2637a', '#a52f48', 'specks', '#7a1a30', 148, '소르베', '없음', 'five flavors', '문경 오미자로 다섯 가지 맛이 차례로 와요.'],
+  ['우베 코코넛', 'Ube Coconut', '#a586d4', '#6a4aa3', 'specks', '#f4ecff', 230, '우유', '우유', 'yam & coconut', '보랏빛 우베 참마에 코코넛 플레이크를.'],
+  ['샤인 청포도 요거트', 'Green Grape Yogurt', '#d4eab0', '#93bd62', 'swirl', '#6ea23a', 194, '요거트', '우유', 'grape & tang', '청포도 알을 반으로 갈라 통째로 넣었어요.'],
+  ['브라우니 퍼지', 'Brownie Fudge', '#5e3829', '#2e1810', 'chips', '#1a0c06', 285, '우유', '우유, 밀, 계란, 대두', 'fudge & brownie', '꾸덕한 브라우니 덩어리로 마무리하는 맛.']
 ];
-const F = RAW.map(([name, color, dark, inc, incColor, kcal, base, allergy, desc]) => ({ name, color, dark, inc, incColor, kcal, base, allergy, desc }));
+const F = RAW.map(([ko, en, color, dark, inc, incColor, kcal, base, allergy, note, desc]) => ({ ko, en, color, dark, inc, incColor, kcal, base, allergy, note, desc }));
 const N = F.length;
 
-/* ---------- drawing ---------- */
-function mix(hex, to, a) {
-  const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-  const A = p(hex), B = p(to);
-  return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * a)).join(',')})`;
-}
+/* ---------- hand-scooped ball, rendered once per flavor into a sprite ---------- */
+function hex(h) { return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); }
+function rgba(h, a) { const [r, g, b] = hex(h); return `rgba(${r},${g},${b},${a})`; }
+function mix(h, to, a) { const A = hex(h), B = hex(to); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * a)).join(',')})`; }
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-function scoopPath(c, r) {
-  c.beginPath(); c.moveTo(-r, r * .22);
-  c.bezierCurveTo(-r * 1.04, -r * .62, -r * .58, -r * .98, 0, -r * .98);
-  c.bezierCurveTo(r * .58, -r * .98, r * 1.04, -r * .62, r, r * .22);
-  const n = 7, w = 2 * r / n;
-  for (let i = 0; i < n; i++) c.quadraticCurveTo(r - w * (i + .5), r * .22 + r * (i % 2 ? .3 : .22), r - w * (i + 1), r * .22);
+
+function ballPath(c, r, R) {
+  const p1 = R() * 6.3, p2 = R() * 6.3, p3 = R() * 6.3, pts = 90;
+  c.beginPath();
+  for (let k = 0; k <= pts; k++) {
+    const a = k / pts * Math.PI * 2;
+    const top = Math.max(0, -Math.sin(a)); // rougher curl along the top edge
+    let rr = r * (1 + .03 * Math.sin(a * 5 + p1) + .022 * Math.sin(a * 11 + p2) + top * .035 * Math.sin(a * 23 + p3) + (R() - .5) * .018 * (.4 + top));
+    let x = Math.cos(a) * rr, y = Math.sin(a) * rr * .94;
+    if (y > r * .62) y = r * .62 + (y - r * .62) * .25; // flattened base where it meets the cone
+    k ? c.lineTo(x, y) : c.moveTo(x, y);
+  }
   c.closePath();
 }
-function drawScoop(c, x, y, r, f, seed, sq = 0) {
-  c.save();
-  c.translate(x, y + r * .4); c.scale(1 + sq * .22, 1 - sq * .22); c.translate(0, -r * .4);
-  c.fillStyle = 'rgba(61,34,25,.16)'; c.beginPath(); c.ellipse(0, r * .42, r * .95, r * .2, 0, 0, 6.3); c.fill();
-  scoopPath(c, r);
-  const g = c.createRadialGradient(-r * .35, -r * .45, r * .05, 0, 0, r * 1.15);
-  g.addColorStop(0, mix(f.color, '#ffffff', .45)); g.addColorStop(.55, f.color); g.addColorStop(1, f.dark);
-  c.fillStyle = g; c.fill();
-  c.save(); scoopPath(c, r); c.clip();
+function renderBall(f, seed, r) {
+  const size = Math.ceil(r * 2.7), cv = document.createElement('canvas');
+  cv.width = cv.height = size;
+  const c = cv.getContext('2d'); c.translate(size / 2, size / 2);
   const R = rng(seed);
-  const pt = () => { const a = R() * 6.3, d = Math.sqrt(R()) * r * .82; return [Math.cos(a) * d, Math.sin(a) * d * .9 - r * .2]; };
-  c.fillStyle = f.incColor; c.strokeStyle = f.incColor; c.lineCap = 'round';
-  if (f.inc === 'chips') for (let i = 0; i < 11; i++) {
-    const [px, py] = pt(), s = r * (.06 + R() * .07);
-    c.save(); c.translate(px, py); c.rotate(R() * 3); c.beginPath(); c.moveTo(-s, -s * .6); c.lineTo(s, -s * .9); c.lineTo(s * .8, s * .7); c.lineTo(-s * .9, s * .5); c.closePath(); c.fill(); c.restore();
+  // contact shadow
+  const sh = c.createRadialGradient(0, r * .62, 0, 0, r * .62, r * 1.05);
+  sh.addColorStop(0, 'rgba(74,35,39,.28)'); sh.addColorStop(1, 'rgba(74,35,39,0)');
+  c.fillStyle = sh; c.beginPath(); c.ellipse(0, r * .66, r * 1.05, r * .26, 0, 0, 6.3); c.fill();
+  const shapeSeed = seed * 7 + 3;
+  ballPath(c, r, rng(shapeSeed));
+  const g = c.createRadialGradient(-r * .35, -r * .45, r * .05, 0, 0, r * 1.1);
+  g.addColorStop(0, mix(f.color, '#ffffff', .35)); g.addColorStop(.5, f.color); g.addColorStop(1, f.dark);
+  c.fillStyle = g; c.fill();
+  c.save(); ballPath(c, r, rng(shapeSeed)); c.clip();
+  // scooper ridges: curved bands sweeping across the ball
+  const cx = r * (.5 + R() * .3), cy = -r * (1 + R() * .25);
+  for (let k = 0; k < 22; k++) {
+    const rad = r * .35 + k * r * .095 + (R() - .5) * r * .04;
+    const a0 = Math.PI * (.42 + R() * .08), a1 = Math.PI * (1.02 + R() * .1);
+    c.lineWidth = r * (.025 + R() * .03);
+    c.strokeStyle = 'rgba(255,255,255,' + (.18 + R() * .2) + ')';
+    c.beginPath(); c.arc(cx, cy, rad, a0, a1); c.stroke();
+    c.lineWidth = r * (.018 + R() * .02);
+    c.strokeStyle = rgba(f.dark, .22 + R() * .18);
+    c.beginPath(); c.arc(cx + r * .02, cy + r * .03, rad + r * .03, a0, a1); c.stroke();
   }
-  if (f.inc === 'specks') for (let i = 0; i < 55; i++) { const [px, py] = pt(); c.globalAlpha = .5 + R() * .5; c.beginPath(); c.arc(px, py, r * (.012 + R() * .018), 0, 6.3); c.fill(); }
-  if (f.inc === 'fruit') for (let i = 0; i < 8; i++) { const [px, py] = pt(); c.globalAlpha = .75; c.beginPath(); c.ellipse(px, py, r * (.06 + R() * .06), r * (.04 + R() * .05), R() * 3, 0, 6.3); c.fill(); }
-  if (f.inc === 'swirl') { c.globalAlpha = .7; c.lineWidth = r * .11; for (let i = 0; i < 2; i++) { c.beginPath(); c.moveTo(-r * .9, -r * .5 + i * r * .55); c.bezierCurveTo(-r * .3, -r * (.9 - i * .5), r * .1, r * (.1 + i * .3), r * .9, -r * (.4 - i * .5)); c.stroke(); } }
-  if (f.inc === 'ribbon') { c.lineWidth = r * .16; c.globalAlpha = .85; c.beginPath(); c.moveTo(-r, -r * .15); c.bezierCurveTo(-r * .4, -r * .75, r * .2, r * .35, r, -r * .45); c.stroke(); c.lineWidth = r * .05; c.strokeStyle = 'rgba(255,230,190,.7)'; c.stroke(); }
+  // torn frozen texture
+  for (let k = 0; k < 140; k++) {
+    const x = (R() - .5) * r * 2, y = (R() - .5) * r * 2, l = r * (.04 + R() * .08), a = Math.atan2(y - cy, x - cx) + Math.PI / 2;
+    c.strokeStyle = R() < .5 ? 'rgba(255,255,255,.25)' : rgba(f.dark, .2); c.lineWidth = r * .012 + R() * r * .012;
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke();
+  }
+  // mix-ins
+  const pt = () => { const a = R() * 6.3, d = Math.sqrt(R()) * r * .85; return [Math.cos(a) * d, Math.sin(a) * d * .9]; };
+  c.lineCap = 'round';
+  if (f.inc === 'chips') for (let i = 0; i < 16; i++) {
+    const [px, py] = pt(), s = r * (.05 + R() * .07);
+    c.save(); c.translate(px, py); c.rotate(R() * 3);
+    c.fillStyle = f.incColor; c.beginPath(); c.moveTo(-s, -s * .5); c.lineTo(s * .7, -s * .9); c.lineTo(s, s * .5); c.lineTo(-s * .6, s * .8); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.25)'; c.beginPath(); c.moveTo(-s * .7, -s * .4); c.lineTo(s * .4, -s * .7); c.lineTo(0, -s * .1); c.closePath(); c.fill();
+    c.restore();
+  }
+  if (f.inc === 'specks') for (let i = 0; i < 90; i++) { const [px, py] = pt(); c.fillStyle = rgba(f.incColor.length === 7 ? f.incColor : '#000000', .35 + R() * .5); c.beginPath(); c.arc(px, py, r * (.008 + R() * .016), 0, 6.3); c.fill(); }
+  if (f.inc === 'swirl' || f.inc === 'ribbon') {
+    const n = f.inc === 'ribbon' ? 2 : 4;
+    for (let i = 0; i < n; i++) {
+      const rad = r * (.5 + R() * 1.1), a0 = Math.PI * (.45 + R() * .2), a1 = a0 + Math.PI * (.25 + R() * .3);
+      c.strokeStyle = rgba(f.incColor, f.inc === 'ribbon' ? .85 : .65); c.lineWidth = r * (f.inc === 'ribbon' ? .14 : .08 + R() * .06);
+      c.beginPath(); c.arc(cx, cy, rad, a0, a1); c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = r * .025;
+      c.beginPath(); c.arc(cx, cy, rad - r * .03, a0 + .05, a1 - .05); c.stroke();
+    }
+  }
+  // edge falloff + soft top light
+  const e = c.createRadialGradient(-r * .1, -r * .15, r * .45, 0, 0, r * 1.05);
+  e.addColorStop(0, 'rgba(0,0,0,0)'); e.addColorStop(1, rgba(f.dark, .45));
+  c.fillStyle = e; c.fillRect(-r * 1.3, -r * 1.3, r * 2.6, r * 2.6);
+  const l = c.createRadialGradient(-r * .4, -r * .55, 0, -r * .4, -r * .55, r * .7);
+  l.addColorStop(0, 'rgba(255,255,255,.4)'); l.addColorStop(1, 'rgba(255,255,255,0)');
+  c.fillStyle = l; c.fillRect(-r * 1.3, -r * 1.3, r * 2.6, r * 2.6);
   c.restore();
-  c.globalAlpha = 1;
-  c.fillStyle = 'rgba(255,255,255,.4)'; c.beginPath(); c.ellipse(-r * .38, -r * .52, r * .26, r * .12, -.5, 0, 6.3); c.fill();
-  c.restore();
+  return cv;
+}
+const SPR_R = 150;
+const sprites = F.map((f, i) => renderBall(f, i * 977 + 13, SPR_R));
+function drawBall(c, x, y, r, i, sq = 0) {
+  const s = sprites[i], w = s.width * r / SPR_R;
+  c.save(); c.translate(x, y + r * .6); c.scale(1 + sq * .2, 1 - sq * .2);
+  c.drawImage(s, -w / 2, -w / 2 - r * .6, w, w); c.restore();
 }
 function drawCone(c, r, h) {
-  const top = -h, hw = r * .88;
+  const top = -h, hw = r * .9;
   c.save();
-  c.fillStyle = 'rgba(61,34,25,.14)'; c.beginPath(); c.ellipse(0, 14, r * .9, r * .16, 0, 0, 6.3); c.fill();
+  c.fillStyle = 'rgba(74,35,39,.16)'; c.beginPath(); c.ellipse(0, 14, r * .9, r * .16, 0, 0, 6.3); c.fill();
   c.beginPath(); c.moveTo(-hw, top); c.lineTo(hw, top); c.lineTo(r * .06, 0); c.quadraticCurveTo(0, r * .08, -r * .06, 0); c.closePath();
-  const g = c.createLinearGradient(-hw, 0, hw, 0); g.addColorStop(0, '#e9a75a'); g.addColorStop(.5, '#f2bd73'); g.addColorStop(1, '#c9843b');
+  const g = c.createLinearGradient(-hw, 0, hw, 0); g.addColorStop(0, '#c98a4a'); g.addColorStop(.45, '#e8b273'); g.addColorStop(1, '#a96a32');
   c.fillStyle = g; c.fill();
-  c.save(); c.clip(); c.strokeStyle = 'rgba(140,80,30,.45)'; c.lineWidth = 2;
-  for (let i = -8; i <= 8; i++) { c.beginPath(); c.moveTo(i * r * .28 - h, top - 10); c.lineTo(i * r * .28 + h, top + h * 1.2); c.stroke(); c.beginPath(); c.moveTo(i * r * .28 + h, top - 10); c.lineTo(i * r * .28 - h, top + h * 1.2); c.stroke(); }
+  c.save(); c.clip();
+  for (let i = -9; i <= 9; i++) for (const d of [-1, 1]) {
+    c.strokeStyle = 'rgba(120,64,24,.5)'; c.lineWidth = 2.4;
+    c.beginPath(); c.moveTo(i * r * .26 - d * h, top - 10); c.lineTo(i * r * .26 + d * h, top + h * 1.2); c.stroke();
+    c.strokeStyle = 'rgba(255,225,180,.35)'; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(i * r * .26 - d * h + 2, top - 10); c.lineTo(i * r * .26 + d * h + 2, top + h * 1.2); c.stroke();
+  }
   c.restore();
-  c.fillStyle = '#d99145'; c.beginPath(); c.rect(-hw - 4, top - r * .14, hw * 2 + 8, r * .26); c.fill();
+  const lip = c.createLinearGradient(0, top - r * .16, 0, top + r * .14); lip.addColorStop(0, '#e9b679'); lip.addColorStop(1, '#b87838');
+  c.fillStyle = lip; c.beginPath(); c.ellipse(0, top, hw + 5, r * .16, 0, 0, 6.3); c.fill();
   c.restore();
 }
 
@@ -273,7 +344,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 let W = 0, H = 0, dpr = 1, R = 56, narrow = false, step = 400;
 const coneH = () => R * 2.3;
-const slotY = i => -coneH() - R * .3 - i * R * 1.12;
+const slotY = i => -coneH() - R * .35 - i * R * 1.18;
 const wob = i => Math.sin(i * 1.7) * R * .07;
 const FINALE = 1.4;
 
@@ -283,24 +354,26 @@ function layout() {
   W = st.clientWidth; H = st.clientHeight;
   cv.width = W * dpr; cv.height = H * dpr;
   narrow = W < 760;
-  R = narrow ? 42 : clamp(Math.min(W, H) * .075, 44, 64);
+  R = narrow ? 44 : clamp(Math.min(W, H) * .08, 46, 66);
   step = Math.max(260, innerHeight * .55);
   story.style.height = `${(N + 1 + FINALE + .6) * step + H}px`;
 }
 
 const rail = document.getElementById('rail');
 const ticks = F.map(f => { const i = document.createElement('i'); i.dataset.c = f.color; rail.append(i); return i; });
+const two = i => String(i + 1).padStart(2, '0');
 let landed = -1, shown = -2;
 function setPanel(i) {
   if (i === shown) return; shown = i;
   if (i < 0) { panel.hidden = true; return; }
   const f = F[i];
   panel.hidden = false;
-  document.getElementById('pNo').textContent = String(i + 1).padStart(2, '0');
-  document.getElementById('pName').textContent = f.name;
+  document.getElementById('pNo').textContent = two(i);
+  document.getElementById('pEn').textContent = f.en;
+  document.getElementById('pName').textContent = f.ko;
+  document.getElementById('pSub').textContent = f.note;
   document.getElementById('pDesc').textContent = f.desc;
-  const chips = document.getElementById('pChips'); chips.innerHTML = '';
-  [[f.base, f.dark], [`${f.kcal}kcal`], [`알레르기 ${f.allergy}`]].forEach(([t, bg]) => { const s = document.createElement('span'); s.textContent = t; if (bg) s.style.background = bg; chips.append(s); });
+  document.getElementById('pMeta').textContent = `${f.base} 베이스 · ${f.kcal}kcal · 알레르기 ${f.allergy}`;
   panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
 }
 function setRail(n) {
@@ -342,10 +415,10 @@ function frame(now) {
     const slot = slotY(i);
     let y = slot, sq = 0, xo = 0;
     if (t < .6) { const u = t / .6; y = lerp(Math.min(worldTop, slot - R * 3), slot, u * u); xo = (1 - u) * R * .5 * (i % 2 ? 1 : -1); }
-    else { const u = (t - .6) / .4; sq = Math.sin(u * Math.PI * 2.4) * (1 - u) * .6; lastLand = i + 1; }
+    else { const u = (t - .6) / .4; sq = Math.sin(u * Math.PI * 2.4) * (1 - u) * .55; lastLand = i + 1; }
     const x = wob(i) + xo + sway * clamp(1 - (cur - 1 - i) / 6, 0, 1) * (1 - fin);
     const sy = toScreen(y);
-    if (sy > -R * 2 && sy < H + R * 2) drawScoop(ctx, x, y, R, F[i], i * 977 + 13, reduce ? 0 : sq);
+    if (sy > -R * 2 && sy < H + R * 2) drawBall(ctx, x, y, R, i, reduce ? 0 : sq);
     if (t >= .6) connector = { x: x + R * 1.05, y };
   }
   ctx.restore();
@@ -357,9 +430,9 @@ function frame(now) {
     const x1 = sxF + connector.x * scale + 10, y1 = toScreen(connector.y), pr = panel.getBoundingClientRect(), cr = cv.getBoundingClientRect();
     const x2 = pr.left - cr.left - 16, y2 = pr.top - cr.top + pr.height / 2;
     if (x2 > x1 + 20) {
-      ctx.setLineDash([3, 6]); ctx.strokeStyle = 'rgba(122,90,76,.55)'; ctx.lineWidth = 2;
+      ctx.setLineDash([2, 6]); ctx.strokeStyle = 'rgba(138,93,95,.6)'; ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.moveTo(x1, y1); ctx.bezierCurveTo((x1 + x2) / 2, y1, (x1 + x2) / 2, y2, x2, y2); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = F[active].dark; ctx.beginPath(); ctx.arc(x1, y1, 4, 0, 6.3); ctx.fill();
+      ctx.fillStyle = '#b9506a'; ctx.beginPath(); ctx.arc(x1, y1, 3.5, 0, 6.3); ctx.fill();
     }
   }
   const io = clamp((-ps - .05) / .55, 0, 1);
@@ -368,18 +441,19 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-/* ---------- index ---------- */
-const index = document.getElementById('index');
+/* ---------- menu grid ---------- */
+const menu = document.getElementById('menu');
 F.forEach((f, i) => {
   const b = document.createElement('button'); b.type = 'button';
-  const c = document.createElement('canvas'); c.width = 72; c.height = 72;
-  drawScoop(c.getContext('2d'), 36, 42, 28, f, i * 977 + 13);
-  const no = document.createElement('b'); no.textContent = String(i + 1).padStart(2, '0');
-  const s = document.createElement('span'); s.textContent = f.name;
-  b.append(c, no, s);
-  b.setAttribute('aria-label', `${i + 1}번 ${f.name}이 쌓이는 장면으로 이동`);
+  const c = document.createElement('canvas'); c.width = 300; c.height = 260;
+  const cc = c.getContext('2d'); drawBall(cc, 150, 128, 96, i);
+  const en = document.createElement('span'); en.className = 'en'; en.innerHTML = `<b>${two(i)}</b>`; en.append(f.en);
+  const ko = document.createElement('span'); ko.className = 'ko'; ko.textContent = f.ko;
+  const it = document.createElement('span'); it.className = 'it'; it.textContent = f.note;
+  b.append(c, en, ko, it);
+  b.setAttribute('aria-label', `${i + 1}번 ${f.ko}이 쌓이는 장면으로 이동`);
   b.addEventListener('click', () => scrollTo({ top: story.offsetTop + (i + 1 + .75) * step, behavior: reduce ? 'auto' : 'smooth' }));
-  index.append(b);
+  menu.append(b);
 });
 
 addEventListener('resize', layout);
