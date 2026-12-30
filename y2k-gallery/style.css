@@ -176,16 +176,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ===== 첫 화면 ===== */
 .hero {
-  position: fixed; z-index: 6; left: 50%; top: 50%;
-  transform: translate(-50%, -52%);
-  width: min(720px, 92vw); text-align: center;
+  /* 문 가운데 이름을 가리지 않도록 화면 아래쪽에 둬요 */
+  position: fixed; z-index: 7; left: 50%; bottom: calc(var(--ticker-h) + 22px);
+  transform: translateX(-50%);
+  width: min(560px, 92vw); text-align: center;
+  padding: 16px 20px 20px; border-radius: 20px;
+  background: rgba(255,255,255,.55); border: 2px solid #fff;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   pointer-events: none;
   transition: opacity .5s, transform .5s;
 }
-.hero.gone { opacity: 0; transform: translate(-50%, -60%) scale(.96); }
+.hero.gone { opacity: 0; transform: translate(-50%, 20px) scale(.96); }
 .hero.gone .bubble-btn { pointer-events: none; }
 .hero h1 { margin: 10px 0 14px; font-size: clamp(64px, 14vw, 150px); }
-.hero-kicker { margin: 0; font-size: 14px; letter-spacing: .12em; color: #5a37e6; text-shadow: 0 0 8px #fff; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hero-kicker { margin: 0 0 14px;font-size: 14px; letter-spacing: .12em; color: #5a37e6; text-shadow: 0 0 8px #fff; }
 .hero-sub { margin: 0 0 22px; font-size: 16px; line-height: 1.7; text-shadow: 0 0 6px #fff, 0 0 12px #fff; }
 .hero .bubble-btn { pointer-events: auto; }
 
@@ -417,4 +422,13 @@ a.bubble-btn { text-decoration: none; display: inline-block; }
   #minimap { width: 72px; height: 72px; }
   .booth-body { grid-template-columns: 1fr; }
   .hint { bottom: calc(var(--ticker-h) + 104px); }
+}
+
+/* 문이 닫혀 있는 동안엔 조작 안내를 숨겨요 (첫 화면 문구와 겹치지 않게) */
+.hero:not(.gone) ~ .hint { opacity: 0; }
+@media (max-width: 720px) {
+  .hero { bottom: calc(var(--ticker-h) + 120px); }
+}
+@media (max-width: 1000px) and (min-width: 721px) {
+  .hero { bottom: calc(var(--ticker-h) + 150px); }
 }

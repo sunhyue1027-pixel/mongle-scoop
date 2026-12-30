@@ -740,6 +740,68 @@ function buildKiosks() {
 }
 
 // 천장에 떠 있는 크롬 장식들
+/* ---------- 입구 문: 처음엔 닫혀 있다가 양쪽으로 열려요 ---------- */
+const DOOR_S = 6.5;
+const doors = { open: 0, target: 0, hinges: [] };
+function buildDoors() {
+  // 두 문짝에 걸쳐 그려지는 큰 그림 하나를 반씩 나눠 붙여요
+  const art = makeCanvas(1024, 560, (g, W, H) => {
+    vgrad(g, W, H, ['#efe4ff', '#c9b6ff', '#ffc6e6']);
+    g.strokeStyle = 'rgba(255,255,255,.65)'; g.lineWidth = 2;
+    for (let x = 0; x <= W; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+    for (let y = 0; y <= H; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+    // 동그란 유리창
+    for (const x of [W * .25, W * .75]) {
+      const gr = g.createRadialGradient(x - 20, 130, 10, x, 150, 80);
+      gr.addColorStop(0, '#ffffff'); gr.addColorStop(.5, '#9ff0ff'); gr.addColorStop(1, '#6b4cf0');
+      g.fillStyle = gr; g.beginPath(); g.arc(x, 150, 74, 0, Math.PI * 2); g.fill();
+      g.lineWidth = 10; g.strokeStyle = '#ffffff'; g.stroke();
+    }
+    // 가운데 이름
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '64px "Rubik Mono One", "Arial Black", sans-serif';
+    const tg = g.createLinearGradient(0, 270, 0, 380);
+    tg.addColorStop(0, '#fff'); tg.addColorStop(.47, '#c9d4ff'); tg.addColorStop(.5, '#5a4c9c'); tg.addColorStop(.56, '#fff'); tg.addColorStop(1, '#ffb8e6');
+    g.lineWidth = 8; g.strokeStyle = '#2a1466'; g.lineJoin = 'round';
+    for (const [t, y] of [['MILLENNIUM', 300], ['ROOM', 372]]) { g.strokeText(t, W / 2, y); g.fillStyle = tg; g.fillText(t, W / 2, y); }
+    g.font = '30px "Galmuri11", sans-serif'; g.fillStyle = '#5a37e6';
+    g.fillText('★ 80·90 명작 전시관 ★', W / 2, 440);
+    // 하트 손잡이
+    for (const x of [W / 2 - 34, W / 2 + 34]) { heartPath(g, x, 470, 40); g.fillStyle = '#ff5fb4'; g.fill(); g.lineWidth = 4; g.strokeStyle = '#fff'; g.stroke(); }
+    // 가운데 틈
+    g.fillStyle = 'rgba(90,55,200,.55)'; g.fillRect(W / 2 - 2, 0, 4, H);
+    const r = rng(77);
+    for (let i = 0; i < 24; i++) sparkle(g, r() * W, r() * H, 5 + r() * 12);
+  });
+
+  const frame = new THREE.Group();
+  placeAcross(frame, DOOR_S, true);   // 문 앞면(+z)이 들어오는 사람을 봐요
+  const half = ROAD_W / 2;
+  const plastic = new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: .15, clearcoat: 1 });
+  [-1, 1].forEach((side) => {
+    const tex = canvasTex(art, .5, 1);
+    tex.offset.x = side < 0 ? 0 : .5;
+    const hinge = new THREE.Group();
+    hinge.position.x = side * half;                    // 벽 쪽 경첩
+    const panel = new THREE.Mesh(new THREE.BoxGeometry(half, ROAD_H, .12), [
+      plastic, plastic, plastic, plastic,
+      new THREE.MeshStandardMaterial({ map: tex, roughness: .35, metalness: .1 }),
+      plastic,
+    ]);
+    panel.position.set(-side * half / 2, ROAD_H / 2, 0);
+    hinge.add(panel);
+    hinge.userData.side = side;
+    frame.add(hinge);
+    doors.hinges.push(hinge);
+  });
+  scene.add(frame);
+}
+function updateDoors(k) {
+  doors.open += (doors.target - doors.open) * k * .55;
+  // 왼쪽 문은 +, 오른쪽 문은 - 방향으로 돌아서 안쪽(멀어지는 쪽)으로 열려요
+  doors.hinges.forEach((h) => { h.rotation.y = -h.userData.side * doors.open * 1.65; });
+}
+
 const floaters = [];
 function buildFloaters() {
   const chrome = new THREE.MeshStandardMaterial({ color: '#ffffff', metalness: 1, roughness: .06 });
@@ -837,6 +899,7 @@ const clampS = (s) => Math.min(S_MAX, Math.max(S_MIN, s));
 function startWalking() {
   if (state.started) return;
   state.started = true;
+  doors.target = 1;
   els.hero.classList.add('gone');
 }
 function goTo(s) {
@@ -955,7 +1018,10 @@ function tick() {
   const t = clock.elapsedTime;
   const k = reduceMotion ? 1 : 1 - Math.pow(.0015, dt);   // 부드럽게 따라가는 정도
 
-  state.s += (state.targetS - state.s) * k;
+  updateDoors(k);
+  // 문이 충분히 열리기 전에는 문 앞에서 기다려요
+  const limit = doors.open < .8 ? DOOR_S - 1.2 : S_MAX;
+  state.s += (Math.min(state.targetS, limit) - state.s) * k;
   state.yaw += (state.targetYaw - state.yaw) * k;
 
   if (state.focus >= 0) {
@@ -1097,7 +1163,7 @@ overlays.forEach((o) => o.addEventListener('click', (e) => { if (e.target === o)
 $('logo').addEventListener('click', (e) => {
   e.preventDefault(); closeOverlays(); unfocus();
   state.targetS = S_MIN; state.targetYaw = 0;
-  state.started = false; els.hero.classList.remove('gone'); els.hint.classList.remove('gone');
+  state.started = false; doors.target = 0; els.hero.classList.remove('gone'); els.hint.classList.remove('gone');
 });
 
 /* =========================================================
@@ -1351,7 +1417,7 @@ async function boot() {
   if (renderer) {
     els.loaderText.textContent = '굽은 길에 조명 켜는 중…';
     await nextFrame();
-    buildEnvironment(); buildRoad(); buildFrames(posters); buildKiosks(); buildFloaters(); buildMinimap();
+    buildEnvironment(); buildRoad(); buildDoors(); buildFrames(posters); buildKiosks(); buildFloaters(); buildMinimap();
     resize(); addEventListener('resize', resize);
     requestAnimationFrame(tick);
   } else {
