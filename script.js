@@ -259,13 +259,14 @@
 
   // camera state: cam = distance walked down the hall
   let cam = minC - 900, target = minC, dirty = true;
-  let yaw = 0, yawT = 0, pitch = 0, pitchT = 0, stepPhase = 0, speed = 0;
+  let yaw = 0, yawT = 0, pitch = 0, pitchT = 0, stepPhase = 0, speed = 0, walk = 0, vel = 0;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   function render() {
-    const bob = Math.sin(stepPhase) * 7 * Math.min(1, speed * 0.12);
-    const sway = Math.sin(stepPhase / 2) * 6 * Math.min(1, speed * 0.12);
-    const roll = Math.sin(stepPhase / 2) * 0.25 * Math.min(1, speed * 0.12);
+    // walk (0..1) eases in and out, so the steps start and settle gently
+    const bob = Math.sin(stepPhase) * 6 * walk;
+    const sway = Math.sin(stepPhase / 2) * 5 * walk;
+    const roll = Math.sin(stepPhase / 2) * 0.2 * walk;
     world.style.transform = `translateZ(${P}px) rotateZ(${roll}deg) rotateX(${pitch}deg) rotateY(${yaw}deg) translate3d(${-sway}px, ${-bob}px, ${cam}px)`;
     for (const g of segs) {
       const rz = g.z + cam;                  // < 0 means in front of the camera
@@ -290,17 +291,24 @@
     const t = now || performance.now();
     const dt = Math.min(100, t - lastT);
     lastT = t;
-    const k = 1 - Math.pow(1 - 0.07, dt / 16.7), ky = 1 - Math.pow(1 - 0.06, dt / 16.7);
-    const d = target - cam;
-    const moving = Math.abs(d) > 0.3 || Math.abs(yawT - yaw) > 1e-3 || Math.abs(pitchT - pitch) > 1e-3 || speed > 0.05;
+    const moving = Math.abs(target - cam) > 0.3 || Math.abs(vel) > 0.05 || Math.abs(yawT - yaw) > 1e-3 ||
+      Math.abs(pitchT - pitch) > 1e-3 || speed > 0.05 || walk > 0.002;
     if (moving || dirty) {
-      const prev = cam;
-      cam += d * k;
-      yaw += (yawT - yaw) * ky;
-      pitch += (pitchT - pitch) * ky;
-      const v = Math.abs(cam - prev) / Math.max(dt, 1) * 16.7;   // px per frame
-      speed += (v - speed) * 0.2;
-      stepPhase += Math.min(v, 40) * 0.018;
+      // a damped spring instead of a plain chase: it gathers speed, glides
+      // and eases to a stop rather than lurching off at full speed
+      const n = clamp(Math.round(dt / 16.7), 1, 4);
+      for (let i = 0; i < n; i++) {
+        vel += (target - cam) * 0.011;
+        vel *= 0.8;
+        vel = clamp(vel, -150, 150);
+        cam += vel;
+        yaw += (yawT - yaw) * 0.06;
+        pitch += (pitchT - pitch) * 0.06;
+        const v = Math.abs(vel);
+        speed += (v - speed) * 0.12;
+        walk += (Math.min(1, speed * 0.1) - walk) * 0.06;
+        stepPhase += Math.min(v, 36) * 0.017;
+      }
       dirty = false;
       render();
     }
@@ -348,6 +356,14 @@
 
   function goCol(i) { target = slots.find((x) => x.kind === 'title' && x.ci === i).stop; }
   function goWork(id) { const sl = slotOf.get(id); if (sl) target = sl.stop; }
+  function nearestStop(z) {
+    let best = stops[0];
+    for (const st of stops) if (Math.abs(st - z) < Math.abs(best - z)) best = st;
+    return best;
+  }
+  // after the wheel goes quiet, glide on to stand in front of the nearest work
+  let snapT = 0;
+  function snapSoon() { clearTimeout(snapT); snapT = setTimeout(() => { if (!drag) target = nearestStop(target); }, 240); }
   function step(dir) { const i = clamp(currentIndex() + dir, 0, stops.length - 1); target = stops[i]; }
 
   $('#prevBtn').onclick = () => step(-1);
@@ -360,12 +376,13 @@
     e.preventDefault();
     const dlt = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
     const unit = e.deltaMode === 1 ? 40 : 1;
-    target = clamp(target + dlt * unit * 1.6, minC - 300, maxC + 300);
+    target = clamp(target + clamp(dlt * unit, -240, 240) * 1.4, minC - 300, maxC + 300);
+    snapSoon();
   }, { passive: false });
 
   let drag = null;
   stage.addEventListener('pointerdown', (e) => {
-    drag = { x: e.clientX, y: e.clientY, t0: target, moved: false };
+    drag = { x: e.clientX, y: e.clientY, t0: target, moved: false, lt: performance.now(), lp: 0, v: 0 };
     stage.setPointerCapture(e.pointerId);
   });
   stage.addEventListener('pointermove', (e) => {
@@ -375,13 +392,22 @@
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (Math.hypot(dx, dy) > 6) { drag.moved = true; stage.classList.add('dragging'); }
     if (drag.moved) target = clamp(drag.t0 - (dy + dx) * 3, minC - 300, maxC + 300);
+    // remember how fast the hand was moving, for the glide after release
+    const now = performance.now(), p = dy + dx, dtm = Math.max(now - drag.lt, 1);
+    drag.v = drag.v * 0.6 + ((p - drag.lp) / dtm) * 0.4;
+    drag.lt = now;
+    drag.lp = p;
   });
   const endDrag = (e) => {
     if (!drag) return;
-    const wasMoved = drag.moved;
+    const wasMoved = drag.moved, fling = performance.now() - drag.lt < 90 ? drag.v : 0;
     drag = null;
     stage.classList.remove('dragging');
-    if (wasMoved) return;
+    if (wasMoved) {
+      // carry on in the direction of the swipe, then settle in front of a work
+      target = nearestStop(clamp(target - fling * 3 * 160, minC, maxC));
+      return;
+    }
     const hit = document.elementFromPoint(e.clientX, e.clientY);
     const fr = hit && hit.closest('.frame');
     if (fr) openDetail(fr.dataset.id);
