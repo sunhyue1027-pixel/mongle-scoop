@@ -5,8 +5,9 @@
   const WORKS = [];
   COLLECTIONS.forEach((c, ci) => {
     c.works = c.items.map((it, i) => {
-      const [title, orig, year, region, who, desc, motif, colors] = it;
-      const w = { id: `${c.key}-${i}`, col: c, ci, title, orig, year, region, who, desc, motif, colors, n: WORKS.length };
+      const [title, orig, year, region, who, desc, motif, colors, genre = '', award = ''] = it;
+      const w = { id: `${c.key}-${i}`, col: c, ci, title, orig, year, region, who, desc, motif, colors, genre, award, n: WORKS.length };
+      w.kr = region.startsWith('한국');
       w.y0 = parseInt(year.match(/\d{4}/)[0], 10);
       WORKS.push(w);
       return w;
@@ -169,6 +170,8 @@
       <rect y="450" width="400" height="150" fill="${bg}"/>
       <text x="22" y="34" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="2" fill="${ink}" opacity=".8">${esc(w.year)}</text>
       <text x="378" y="34" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2" fill="${ink}" opacity=".7">${esc(w.region)}</text>
+      ${w.award ? `<g transform="translate(330 98) rotate(-12)"><circle r="40" fill="#f2c14e" stroke="#141414" stroke-width="2"/><circle r="33" fill="none" stroke="#141414" stroke-width="1" stroke-dasharray="3 3"/>
+        <text y="-6" text-anchor="middle" font-family="Black Han Sans, sans-serif" font-size="18" fill="#141414">수상작</text><text y="14" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.5" fill="#141414">AWARD</text></g>` : ''}
       <text x="22" y="${505 + size * .25}" font-family="Black Han Sans, sans-serif" font-size="${size}" fill="${ink}">${esc(w.title)}</text>
       <text x="22" y="574" font-family="IBM Plex Mono, monospace" font-size="12" fill="${ink}" opacity=".65">${esc((w.orig || w.who.split('·')[0]).trim().slice(0, 40))}</text>
     </svg>`;
@@ -240,7 +243,7 @@
     } else {
       el.className = 'work ' + (sl.side < 0 ? 'on-left' : 'on-right');
       el.innerHTML = `<div class="halo"></div><button class="frame" data-id="${sl.w.id}" aria-label="${esc(sl.w.title)} 자세히 보기">${poster(sl.w)}</button>
-        <div class="plate"><b>${esc(sl.w.title)}</b><span>${esc(sl.w.region)} · ${esc(sl.w.year)}</span></div>`;
+        <div class="plate">${sl.w.kr ? '' : '<i class="tag">해외 명작</i>'}<b>${esc(sl.w.title)}</b><span>${esc(sl.w.region)} · ${esc(sl.w.genre)} · ${esc(sl.w.year)}</span>${sl.w.award ? `<em class="award">★ ${esc(sl.w.award)}</em>` : ''}</div>`;
       const x = sl.side * (HALL_W / 2 - 95);
       el.style.transform = `translate3d(${x}px, -90px, ${sl.z}px) rotateY(${-sl.side * 70}deg)`;
     }
@@ -452,10 +455,11 @@
   }
   $$('.switch button').forEach((b) => (b.onclick = () => { if (b.dataset.view === 'list') listFilter = 'all'; showView(b.dataset.view); }));
 
-  const chipDefs = [['all', '전체'], ...COLLECTIONS.map((c) => [c.key, c.name]), ['kr', '한국 작품'], ['world', '해외 작품'], ['tv', '드라마만'], ['film', '영화만'], ['saved', '♡ 보관함']];
+  const chipDefs = [['all', '전체'], ...COLLECTIONS.map((c) => [c.key, c.name]), ['kr', '한국 작품'], ['award', '★ 수상작'], ['world', '해외 작품'], ['tv', '드라마만'], ['film', '영화만'], ['saved', '♡ 보관함']];
   function matchFilter(w, f) {
     if (f === 'all') return true;
     if (f === 'saved') return saved.has(w.id);
+    if (f === 'award') return !!w.award;
     if (f === 'kr') return w.region.startsWith('한국');
     if (f === 'world') return !w.region.startsWith('한국');
     if (f === 'tv') return w.region.endsWith('드라마');
@@ -468,7 +472,7 @@
   }
   function card(w) {
     return `<button class="card" data-id="${w.id}"><div class="thumb">${poster(w)}</div>
-      <b>${esc(w.title)} ${saved.has(w.id) ? '<span class="heart" style="display:inline">♥</span>' : ''}</b><span>${esc(w.region)} · ${esc(w.year)}</span></button>`;
+      <b>${esc(w.title)} ${saved.has(w.id) ? '<span class="heart" style="display:inline">♥</span>' : ''}</b><span>${esc(w.region)} · ${esc(w.genre)} · ${esc(w.year)}</span>${w.award ? `<em class="award">★ ${esc(w.award)}</em>` : ''}</button>`;
   }
   function renderList() {
     renderChips($('#listChips'), listFilter, (k) => { listFilter = k; renderList(); });
@@ -511,6 +515,9 @@
     $('#dYear').textContent = w.year;
     $('#dWho').textContent = w.who;
     $('#dDesc').textContent = w.desc;
+    $('#dGenre').textContent = w.genre;
+    $('#dAward').textContent = w.award;
+    $('#dAwardRow').hidden = !w.award;
     $('#dCount').textContent = `${String(dIndex + 1).padStart(2, '0')} / ${String(dList.length).padStart(2, '0')}`;
     $('#dSave').textContent = saved.has(w.id) ? '♥ 보관함에 담김' : '♡ 보관함에 담기';
   }
@@ -541,7 +548,7 @@
     renderChips($('#searchChips'), sFilter, pickChip);
     const q = $('#q').value.trim().toLowerCase();
     sResults = WORKS.filter((w) => matchFilter(w, sFilter) &&
-      (!q || [w.title, w.orig, w.year, w.region, w.who, w.col.name].join(' ').toLowerCase().includes(q)));
+      (!q || [w.title, w.orig, w.year, w.region, w.who, w.col.name, w.genre, w.award].join(' ').toLowerCase().includes(q)));
     hi = 0;
     paintResults();
   }

@@ -297,3 +297,18 @@ dd { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- genre / award marks ---------- */
+.work .plate .tag {
+  display: inline-block; font-style: normal; font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em;
+  color: var(--bg); background: var(--ink); padding: 2px 7px; border-radius: 99px; margin-bottom: 6px;
+}
+.work .plate .award, .card .award {
+  display: block; font-style: normal; font-family: var(--font-mono); font-size: 11px; line-height: 1.4;
+  margin-top: 6px; padding: 4px 7px; background: #f2c14e; color: #141414; border-radius: 4px;
+}
+.work .plate { width: 230px; }
+.card .award { display: inline-block; margin-top: 6px; font-size: 10.5px; }
+.award-dd { color: #b8860b; font-weight: 700; }
+[data-theme="dark"] .award-dd { color: #f2c14e; }
+dl div[hidden] { display: none; }
