@@ -260,17 +260,13 @@
   setPerspective();
   addEventListener('resize', () => { setPerspective(); dirty = true; });
 
-  // camera state: cam = distance walked down the hall
+  // camera state: cam = distance travelled down the hall (no walking bob)
   let cam = minC - 900, target = minC, dirty = true;
-  let yaw = 0, yawT = 0, pitch = 0, pitchT = 0, stepPhase = 0, speed = 0, walk = 0, vel = 0;
+  let yaw = 0, yawT = 0, vel = 0;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   function render() {
-    // walk (0..1) eases in and out, so the steps start and settle gently
-    const bob = Math.sin(stepPhase) * 6 * walk;
-    const sway = Math.sin(stepPhase / 2) * 5 * walk;
-    const roll = Math.sin(stepPhase / 2) * 0.2 * walk;
-    world.style.transform = `translateZ(${P}px) rotateZ(${roll}deg) rotateX(${pitch}deg) rotateY(${yaw}deg) translate3d(${-sway}px, ${-bob}px, ${cam}px)`;
+    world.style.transform = `translateZ(${P}px) rotateY(${yaw}deg) translate3d(0, 0, ${cam}px)`;
     for (const g of segs) {
       const rz = g.z + cam;                  // < 0 means in front of the camera
       const vis = rz - SEG / 2 < -1 && rz > -FAR;
@@ -294,23 +290,24 @@
     const t = now || performance.now();
     const dt = Math.min(100, t - lastT);
     lastT = t;
-    const moving = Math.abs(target - cam) > 0.3 || Math.abs(vel) > 0.05 || Math.abs(yawT - yaw) > 1e-3 ||
-      Math.abs(pitchT - pitch) > 1e-3 || speed > 0.05 || walk > 0.002;
+    const moving = Math.abs(target - cam) > 0.3 || Math.abs(vel) > 0.05 || Math.abs(yawT - yaw) > 1e-3;
     if (moving || dirty) {
       // a damped spring instead of a plain chase: it gathers speed, glides
       // and eases to a stop rather than lurching off at full speed
       const n = clamp(Math.round(dt / 16.7), 1, 4);
       for (let i = 0; i < n; i++) {
-        vel += (target - cam) * 0.011;
-        vel *= 0.8;
-        vel = clamp(vel, -150, 150);
-        cam += vel;
-        yaw += (yawT - yaw) * 0.06;
-        pitch += (pitchT - pitch) * 0.06;
-        const v = Math.abs(vel);
-        speed += (v - speed) * 0.12;
-        walk += (Math.min(1, speed * 0.1) - walk) * 0.06;
-        stepPhase += Math.min(v, 36) * 0.017;
+        if (drag && drag.moved) {
+          // while dragging, the hall follows the hand closely
+          const prev = cam;
+          cam += (target - cam) * 0.3;
+          vel = cam - prev;
+        } else {
+          vel += (target - cam) * 0.011;
+          vel *= 0.8;
+          vel = clamp(vel, -150, 150);
+          cam += vel;
+        }
+        yaw += (yawT - yaw) * 0.05;
       }
       dirty = false;
       render();
@@ -335,7 +332,7 @@
     const c = COLLECTIONS[ci];
     hud.classList.add('swap');
     setTimeout(() => {
-      hudKicker.textContent = `당신은 걷고 있습니다 · ${c.kicker}`;
+      hudKicker.textContent = `둘러보는 중 · ${c.kicker}`;
       hudTitle.textContent = c.line;
       hud.classList.remove('swap');
     }, 320);
@@ -389,8 +386,7 @@
     stage.setPointerCapture(e.pointerId);
   });
   stage.addEventListener('pointermove', (e) => {
-    yawT = (e.clientX / innerWidth - 0.5) * -6;
-    pitchT = (e.clientY / innerHeight - 0.5) * 3;
+    yawT = (e.clientX / innerWidth - 0.5) * -3;
     if (!drag) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (Math.hypot(dx, dy) > 6) { drag.moved = true; stage.classList.add('dragging'); }
