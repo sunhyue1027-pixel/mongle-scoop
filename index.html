@@ -2,1005 +2,118 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REWIND Y2K | 1998–2004 영화와 드라마 명작 회랑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<title>NOEUL S1</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
-<style>
-/* Layout: brand bar → fogged-windshield hero (night street + car behind the glass; wipe to draw, pull the wiper down to clear) → spec numbers → three features → paint picker with live car → trim table. Single night look. */
-:root {
-  --night: #0c111d;
-  --night-2: #141b2b;
-  --panel: #182033;
-  --ink: #e9edf5;
-  --ink-soft: #9aa4b8;
-  --accent: #ff7a3d;
-  --line: rgba(233,237,245,.12);
-  --latin: "Saira", "Arial Narrow", sans-serif;
-  --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  color-scheme: dark;
-}
-html, body { background: var(--night); }
-body { color: var(--ink); font-family: var(--body); line-height: 1.6; }
-.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { margin: 0; text-wrap: balance; letter-spacing: -.01em; font-weight: 600; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.latin { font-family: var(--latin); letter-spacing: .08em; }
+<a class="skip" href="#list">목록으로 건너뛰기</a>
 
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
-.brand { font-family: var(--latin); font-weight: 700; font-size: 1.25rem; letter-spacing: .28em; text-decoration: none; }
-.brand span { color: var(--accent); }
-.nav nav { display: flex; gap: 22px; font-size: .9rem; }
-.nav nav a { color: var(--ink-soft); text-decoration: none; }
-.nav nav a:hover { color: var(--ink); }
-
-/* hero */
-.hero { position: relative; height: clamp(520px, 84vh, 860px); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; background: var(--night-2); }
-.hero.clear { touch-action: pan-y; }
-.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-#fog { cursor: crosshair; transition: opacity 1.2s ease; }
-.hero.clear #fog { opacity: 0; pointer-events: none; }
-.wiper { position: absolute; left: 0; right: 0; top: 0; z-index: 3; pointer-events: none; will-change: transform; }
-.blade { height: 6px; margin-top: -6px; background: linear-gradient(#2a3142, #0d1018); box-shadow: 0 2px 10px rgba(0,0,0,.5); opacity: 0; transition: opacity .2s; }
-.wiper.active .blade { opacity: 1; }
-.handle {
-  position: absolute; left: 50%; top: 10px; transform: translateX(-50%); pointer-events: auto; touch-action: none;
-  font: 600 .88rem var(--body); color: var(--night); background: var(--ink);
-  border: 0; border-radius: 999px; padding: 9px 18px; cursor: grab; display: flex; gap: 8px; align-items: center;
-  box-shadow: 0 6px 20px rgba(0,0,0,.35);
-}
-.handle:active { cursor: grabbing; }
-.handle b { font-family: var(--latin); display: inline-block; animation: nudge 1.4s ease-in-out infinite; }
-@keyframes nudge { 0%,100% { transform: translateY(-2px); } 50% { transform: translateY(4px); } }
-.hero.clear .handle { display: none; }
-.hint { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 2; width: min(520px, calc(100% - 32px)); text-align: center;
-  font-size: .9rem; color: #2b3242; background: rgba(240,244,248,.55); border-radius: 12px; padding: 8px 14px; pointer-events: none; transition: opacity .5s; }
-.hero.clear .hint { opacity: 0; }
-.copy { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding-block: 0 40px; opacity: 0; transform: translateY(16px); transition: opacity .8s .9s, transform .8s .9s; pointer-events: none; }
-.hero.clear .copy { opacity: 1; transform: none; pointer-events: auto; }
-.copy .wrap { display: grid; gap: 10px; }
-.eyebrow { font-family: var(--latin); font-size: .78rem; letter-spacing: .3em; color: var(--accent); }
-.copy h1 { font-family: var(--latin); font-size: clamp(2.8rem, 8vw, 6rem); line-height: .95; letter-spacing: .04em; font-weight: 700; }
-.copy p { margin: 0; color: var(--ink-soft); max-width: 40ch; }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-.btn { font: 600 .9rem var(--body); border-radius: 999px; padding: 10px 18px; cursor: pointer; border: 1px solid var(--line); background: rgba(12,17,29,.6); color: var(--ink); text-decoration: none; }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #1a0d05; }
-
-/* sections */
-section.block { padding-block: 88px 8px; }
-.head { display: grid; gap: 8px; margin-bottom: 32px; max-width: 60ch; }
-.head .eyebrow { font-size: .72rem; }
-.head h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
-.head p { margin: 0; color: var(--ink-soft); }
-.specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-.spec { padding: 22px 18px 22px 0; display: grid; gap: 2px; min-width: 0; }
-.spec + .spec { padding-left: 18px; border-left: 1px solid var(--line); }
-.spec b { font-family: var(--latin); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; line-height: 1.05; font-variant-numeric: tabular-nums; }
-.spec b small { font-size: .42em; color: var(--ink-soft); margin-left: 4px; letter-spacing: .04em; }
-.spec span { color: var(--ink-soft); font-size: .88rem; }
-.note { color: var(--ink-soft); font-size: .78rem; margin-top: 12px; }
-.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.feature { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: grid; gap: 8px; align-content: start; min-width: 0; }
-.feature .k { font-family: var(--latin); color: var(--accent); font-size: .8rem; letter-spacing: .16em; }
-.feature h3 { font-size: 1.15rem; }
-.feature p { margin: 0; color: var(--ink-soft); font-size: .92rem; }
-.paint { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: center; }
-#studio { width: 100%; aspect-ratio: 16 / 8; max-width: 100%; border-radius: 20px; background: var(--night-2); display: block; }
-.swatches { display: grid; gap: 8px; }
-.swatch { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 500 .95rem var(--body); cursor: pointer; text-align: left; }
-.swatch i { width: 26px; height: 26px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 2px rgba(255,255,255,.18); }
-.swatch small { margin-left: auto; color: var(--ink-soft); font-family: var(--latin); letter-spacing: .1em; font-size: .72rem; }
-.swatch[aria-pressed="true"] { border-color: var(--accent); background: rgba(255,122,61,.08); }
-.tablebox { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; }
-table { width: 100%; border-collapse: collapse; min-width: 560px; font-variant-numeric: tabular-nums; }
-th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); }
-th { font-weight: 500; color: var(--ink-soft); font-size: .85rem; }
-tr:last-child td { border-bottom: 0; }
-td:first-child { font-family: var(--latin); letter-spacing: .08em; font-weight: 600; }
-.num { text-align: right; }
-footer { padding-block: 72px 40px; color: var(--ink-soft); font-size: .8rem; }
-
-/* anatomy scroll story */
-.xstory { position: relative; height: 1400vh; margin-top: 88px; }
-.xsticky { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; border-block: 1px solid var(--line);
-  background:
-    linear-gradient(rgba(233,237,245,.035) 1px, transparent 1px) 0 0 / 40px 40px,
-    linear-gradient(90deg, rgba(233,237,245,.035) 1px, transparent 1px) 0 0 / 40px 40px,
-    radial-gradient(80% 70% at 40% 50%, #18203a, var(--night)); }
-#xcv { position: absolute; inset: 0; width: 100%; height: 100%; }
-.xintro { position: absolute; inset: 0; display: grid; align-content: center; pointer-events: none; }
-.xintro .wrap { width: 100%; display: grid; gap: 12px; justify-items: end; text-align: right; }
-.xintro h2 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.12; }
-.xintro p { margin: 0; color: var(--ink-soft); max-width: 36ch; }
-.xcue { color: var(--accent); font-size: .95rem; }
-.xcue b { display: inline-block; animation: nudge 1.4s ease-in-out infinite; font-family: var(--latin); }
-.xpanel { position: absolute; left: 66%; right: max(16px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); max-width: 380px; display: grid; gap: 8px; pointer-events: none; }
-.xno { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.xno b { color: var(--accent); font-size: 2.2rem; font-weight: 600; margin-right: 4px; }
-.xen { font-size: .76rem; letter-spacing: .26em; color: var(--ink-soft); }
-.xpanel h3 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
-.xpanel p { margin: 0; color: var(--ink); max-width: 32ch; }
-.xspec { font-size: .82rem; color: var(--accent); border-top: 1px solid var(--line); padding-top: 8px; font-variant-numeric: tabular-nums; }
-.xpanel.swap > * { animation: xrise .45s cubic-bezier(.2,.8,.2,1) both; }
-.xpanel.swap > *:nth-child(2) { animation-delay: .03s; } .xpanel.swap > *:nth-child(3) { animation-delay: .06s; } .xpanel.swap > *:nth-child(4) { animation-delay: .09s; } .xpanel.swap > *:nth-child(5) { animation-delay: .12s; }
-@keyframes xrise { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
-
-/* pit stop game */
-.pit { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-.pitstage { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #1a1f2b; }
-.pitstage.shake { animation: shake .25s; }
-@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-#pcv { display: block; width: 100%; aspect-ratio: 16 / 10; max-width: 100%; touch-action: manipulation; cursor: pointer; }
-.lights { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; padding: 8px 12px; background: rgba(8,10,16,.75); border-radius: 999px; }
-.lights i { width: 18px; height: 18px; border-radius: 50%; background: #3a1414; box-shadow: inset 0 0 0 2px rgba(0,0,0,.4); }
-.lights i.on { background: #ff2d2d; box-shadow: 0 0 14px #ff2d2d; }
-.lights.go i { background: #2dff7a; box-shadow: 0 0 14px #2dff7a; }
-.ptimer { position: absolute; top: 12px; right: 16px; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 600; font-variant-numeric: tabular-nums; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
-.pmsg { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; padding: 16px; background: rgba(10,13,22,.62); }
-.pmsg strong { font-size: clamp(1.2rem, 2.6vw, 1.7rem); }
-.pmsg span { color: var(--ink-soft); max-width: 34ch; font-size: .92rem; }
-.pmsg kbd { font: 600 .72rem var(--latin); padding: 2px 6px; border-radius: 6px; background: rgba(0,0,0,.2); margin-left: 4px; }
-.pitinfo { display: grid; gap: 12px; }
-.pcard { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 6px; min-width: 0; }
-.plabel { color: var(--ink-soft); font-size: .8rem; }
-.pbig { font-size: 2.4rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
-.pgrade { color: var(--accent); font-weight: 600; font-size: .92rem; }
-.splits, .recent { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 2px; font-size: .84rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.splits li { display: flex; justify-content: space-between; gap: 8px; }
-.recent { grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center; }
-.recent li { background: rgba(255,255,255,.04); border-radius: 8px; padding: 4px 0; }
-.pkeys { font-size: .76rem; color: var(--ink-soft); margin-top: 6px; }
-@media (hover: none) { .pkeys, .pmsg kbd { display: none; } }
-@media (max-width: 820px) {
-  .xpanel { left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); transform: none; max-width: none;
-    background: rgba(20,27,43,.92); border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; gap: 4px; }
-  .xno b { font-size: 1.6rem; }
-  .xpanel h3 { font-size: 1.4rem; }
-  .xpanel p { font-size: .9rem; max-width: none; }
-  .xintro { align-content: start; }
-  .xintro .wrap { justify-items: start; text-align: left; padding-block: 40px 0; }
-  .pit { grid-template-columns: minmax(0, 1fr); }
-  #pcv { aspect-ratio: 4 / 3; }
-}
-@media (prefers-reduced-motion: reduce) { .xcue b, .xpanel.swap > * { animation: none; } .pitstage.shake { animation: none; } }
-
-@media (max-width: 820px) {
-  .nav nav { display: none; }
-  .hero { height: clamp(480px, 74vh, 700px); }
-  .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .spec:nth-child(3) { padding-left: 0; border-left: 0; }
-  .spec:nth-child(n+3) { border-top: 1px solid var(--line); }
-  .features, .paint { grid-template-columns: minmax(0, 1fr); }
-}
-@media (prefers-reduced-motion: reduce) { .handle b { animation: none; } .copy, #fog { transition: none; } }
-</style>
-
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" id="top">NOEUL<span>.</span></a>
-    <nav aria-label="페이지 메뉴">
-      <a href="#specs">성능</a>
-      <a href="#anatomy">해부도</a>
-      <a href="#pit">피트스톱</a>
-      <a href="#paint">컬러</a>
-      <a href="#trims">트림</a>
-    </nav>
+<header class="top">
+  <a class="logo" href="#" data-home aria-label="REWIND Y2K 처음으로">
+    <svg viewBox="0 0 40 26" aria-hidden="true"><rect x="1" y="1" width="38" height="24" rx="3"/><circle cx="12" cy="12" r="5"/><circle cx="28" cy="12" r="5"/><path d="M12 12h16M8 25l3-5h18l3 5"/></svg>
+    <span>REWIND<em>Y2K</em></span>
+  </a>
+  <nav class="links" id="navLinks"></nav>
+  <div class="actions">
+    <button class="search-trigger" id="searchOpen"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><span>검색</span><kbd>Ctrl K</kbd></button>
+    <button class="icon" id="themeBtn" aria-label="밝기 전환"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></svg></button>
+    <button class="saved" id="savedBtn">보관함(<span id="savedCount">0</span>)</button>
   </div>
 </header>
 
-<section class="hero" id="hero" aria-label="김 서린 앞유리. 손가락으로 그림을 그리고, 위쪽 손잡이를 아래로 끌어내리면 김이 걷히고 차가 보여요">
-  <canvas id="scene" aria-hidden="true"></canvas>
-  <canvas id="fog" aria-hidden="true"></canvas>
-  <div class="wiper" id="wiper"><div class="blade"></div></div>
-  <button class="handle" id="handle" type="button"><b>↓</b> 끌어내려 김 닦기</button>
-  <div class="hint" id="hint">김 서린 앞유리예요. 손가락으로 그려 보고, 손잡이를 끝까지 끌어내리면 차가 보여요.</div>
-  <div class="copy">
-    <div class="wrap">
-      <span class="eyebrow">ELECTRIC SEDAN · 2027</span>
-      <h1>NOEUL S1</h1>
-      <p>비 오는 밤에도 시야는 또렷하게. 앞유리 김을 4분 안에 걷어내는 전기 세단이에요.</p>
-      <div class="actions">
-        <a class="btn primary" href="#specs">성능 보기</a>
-        <button class="btn" id="refog" type="button">다시 김 서리게</button>
+<div class="switch" role="tablist" aria-label="보기 방식">
+  <button class="on" data-view="gallery">갤러리</button>
+  <button data-view="list">목록</button>
+</div>
+
+<main id="stage" class="stage" aria-label="Y2K 시대 명작 회랑">
+  <div class="viewport" id="viewport">
+    <div class="world" id="world"></div>
+  </div>
+  <div class="grain"></div>
+</main>
+
+<section class="hud" aria-live="polite">
+  <p class="kicker" id="hudKicker">당신은 지나가고 있습니다</p>
+  <h1 id="hudTitle">REWIND Y2K</h1>
+  <button class="hud-link" id="hudLink">컬렉션 보기 →</button>
+</section>
+
+<aside class="map" id="map"></aside>
+
+<div class="move">
+  <div class="arrows">
+    <button id="prevBtn" aria-label="이전 작품">←</button>
+    <button id="nextBtn" aria-label="다음 작품">→</button>
+  </div>
+  <p>스크롤하거나 드래그하여 이동하세요.<br>포스터를 클릭하면 자세히 볼 수 있습니다.</p>
+</div>
+
+<section class="list" id="list" hidden>
+  <div class="list-head">
+    <div>
+      <p class="kicker">INDEX · 1998 — 2004</p>
+      <h2>모든 작품</h2>
+    </div>
+    <div class="list-tools">
+      <div class="chips" id="listChips"></div>
+      <select id="sortSel" aria-label="정렬">
+        <option value="hall">회랑 순서</option>
+        <option value="year">연도 오름차순</option>
+        <option value="yeard">연도 내림차순</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-bg" data-close></div>
+  <article class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <button class="x" data-close aria-label="닫기">×</button>
+    <div class="d-poster" id="dPoster"></div>
+    <div class="d-body">
+      <p class="kicker" id="dKicker"></p>
+      <h2 id="dTitle"></h2>
+      <p class="d-orig" id="dOrig"></p>
+      <dl>
+        <div><dt>연도</dt><dd id="dYear"></dd></div>
+        <div><dt>만든 이 · 출연</dt><dd id="dWho"></dd></div>
+      </dl>
+      <p class="d-desc" id="dDesc"></p>
+      <div class="d-actions">
+        <button class="pill solid" id="dSave">♡ 보관함에 담기</button>
+        <button class="pill" id="dWalk">회랑에서 보기</button>
+      </div>
+      <div class="d-nav">
+        <button id="dPrev">← 이전</button>
+        <span id="dCount"></span>
+        <button id="dNext">다음 →</button>
       </div>
     </div>
+  </article>
+</div>
+
+<div class="search" id="search" hidden>
+  <div class="search-bg" data-sclose></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="작품 검색">
+    <div class="field">
+      <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+      <input id="q" placeholder="제목, 원제, 감독, 배우, 방송사, 연도…" autocomplete="off">
+      <button data-sclose>Esc</button>
+    </div>
+    <div class="chips" id="searchChips"></div>
+    <ul class="results" id="results"></ul>
   </div>
-</section>
+</div>
 
-<section class="block" id="specs">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">PERFORMANCE</span>
-      <h2>한 번 충전으로 서울에서 부산까지</h2>
-      <p>롱레인지 트림 기준이에요. 84kWh 배터리를 바닥에 낮게 깔아 무게중심을 내렸어요.</p>
-    </div>
-    <div class="specs">
-      <div class="spec"><b>512<small>km</small></b><span>1회 충전 주행거리</span></div>
-      <div class="spec"><b>4.6<small>초</small></b><span>0→100km/h 가속</span></div>
-      <div class="spec"><b>84<small>kWh</small></b><span>배터리 용량</span></div>
-      <div class="spec"><b>18<small>분</small></b><span>10→80% 급속 충전 (350kW)</span></div>
-    </div>
-    <p class="note">NOEUL은 이 페이지를 위해 만든 가상의 브랜드예요. 모든 수치는 예시입니다.</p>
-  </div>
-</section>
+<div class="veil" id="veil"><p>REWIND Y2K<br><span>밀레니엄으로 되감는 중…</span></p></div>
 
-<section class="xstory" id="anatomy" aria-label="스크롤하면 레이스카가 부품별로 흩어지고 부품마다 설명이 나와요">
-  <div class="xsticky">
-    <canvas id="xcv" aria-hidden="true"></canvas>
-    <div class="xintro" id="xintro">
-      <div class="wrap">
-        <span class="eyebrow">ANATOMY · S1-R</span>
-        <h2>레이스카를<br>한 조각씩 풀어 볼게요</h2>
-        <p>S1의 배터리와 모터로 만든 서킷 전용차 S1-R이에요. 스크롤하면 여덟 부품으로 흩어지고, 하나씩 설명이 붙어요.</p>
-        <span class="xcue"><b>↓</b> 스크롤해서 분해하기</span>
-      </div>
-    </div>
-    <div class="xpanel" id="xpanel" aria-live="polite" hidden>
-      <div class="xno latin"><b id="xNo">01</b> / 08</div>
-      <div class="xen latin" id="xEn"></div>
-      <h3 id="xName"></h3>
-      <p id="xDesc"></p>
-      <div class="xspec" id="xSpec"></div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="features">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">FEATURES</span>
-      <h2>흐린 날을 위한 세 가지</h2>
-    </div>
-    <div class="features">
-      <article class="feature"><span class="k">CLEAR VIEW</span><h3>열선 앞유리</h3><p>유리 안에 머리카락보다 가는 열선을 넣었어요. 시동을 걸면 4분 안에 앞유리 전체 김이 걷혀요.</p></article>
-      <article class="feature"><span class="k">HUMIDITY SENSE</span><h3>실내 습도 센서</h3><p>룸미러 뒤 센서가 유리 표면 온도와 습도를 읽고, 김이 서리기 전에 공조를 먼저 바꿔요.</p></article>
-      <article class="feature"><span class="k">RAIN LIGHT</span><h3>빗길 라이트</h3><p>와이퍼가 움직이면 전조등이 노면 반사를 줄이는 빔으로 바뀌어 맞은편 운전자의 눈부심을 덜어요.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="pit">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">PIT STOP CHALLENGE</span>
-      <h2>타이어 네 개, 몇 초면 될까요</h2>
-      <p>빨간불 세 개가 켜졌다가 모두 꺼지면 시작이에요. 노랗게 빛나는 바퀴를 두 번 누르세요. 한 번은 빼고, 한 번은 새 타이어를 끼워요. 엉뚱한 바퀴를 누르면 0.5초가 더해져요.</p>
-    </div>
-    <div class="pit">
-      <div class="pitstage" id="pitstage">
-        <canvas id="pcv" aria-label="피트에 선 레이스카. 빛나는 바퀴를 눌러 타이어를 갈아요"></canvas>
-        <div class="lights" id="lights" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="ptimer latin" id="ptimer">0.000</div>
-        <div class="pmsg" id="pmsg">
-          <strong id="pmsgTitle">피트 크루 대기 중</strong>
-          <span id="pmsgText">불이 다 꺼지기 전에 누르면 부정 출발이에요.</span>
-          <button class="btn primary" id="pstart" type="button">피트 인 <kbd>Space</kbd></button>
-        </div>
-      </div>
-      <div class="pitinfo">
-        <div class="pcard">
-          <span class="plabel">이번 기록</span>
-          <b class="pbig latin" id="pLast">–</b>
-          <span class="pgrade" id="pGrade">아직 기록이 없어요</span>
-          <ol class="splits" id="pSplits"></ol>
-        </div>
-        <div class="pcard">
-          <span class="plabel">내 최고 기록</span>
-          <b class="pbig latin" id="pBest">–</b>
-          <span class="plabel">최근 5번</span>
-          <ol class="recent latin" id="pRecent"></ol>
-          <span class="pkeys" id="pKeys">키보드: Q W / A S 가 화면의 네 바퀴 위치예요</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="paint">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">PAINT</span>
-      <h2>네 가지 저녁 색</h2>
-      <p>하루 중 해가 진 뒤의 하늘에서 색을 골랐어요.</p>
-    </div>
-    <div class="paint">
-      <canvas id="studio" aria-label="선택한 색의 NOEUL S1 옆모습"></canvas>
-      <div class="swatches" id="swatches"></div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="trims">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">TRIMS</span>
-      <h2>트림과 가격</h2>
-      <p>보조금 적용 전 가격이에요.</p>
-    </div>
-    <div class="tablebox">
-      <table>
-        <thead><tr><th>트림</th><th>구동</th><th class="num">배터리</th><th class="num">주행거리</th><th class="num">0→100km/h</th><th class="num">가격</th></tr></thead>
-        <tbody>
-          <tr><td>STANDARD</td><td>후륜</td><td class="num">63kWh</td><td class="num">398km</td><td class="num">6.9초</td><td class="num">4,990만원</td></tr>
-          <tr><td>LONG RANGE</td><td>후륜</td><td class="num">84kWh</td><td class="num">512km</td><td class="num">5.8초</td><td class="num">5,690만원</td></tr>
-          <tr><td>PERFORMANCE</td><td>사륜</td><td class="num">84kWh</td><td class="num">468km</td><td class="num">4.6초</td><td class="num">6,480만원</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">NOEUL과 S1은 이 페이지를 위해 만든 가상의 브랜드와 차예요. 사양과 가격은 모두 예시입니다.</div>
-</footer>
-
-<script>
-(() => {
-/* ---------- helpers ---------- */
-const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const mix = (h, to, a) => { const A = hex(h), B = hex(to); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * a)).join(',')})`; };
-const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------- the car: side profile in a 1000 x 300 box, ground at y=300 ---------- */
-function bodyPath(c) {
-  c.beginPath();
-  c.moveTo(82, 240);
-  c.bezierCurveTo(62, 238, 52, 222, 54, 196);
-  c.bezierCurveTo(56, 178, 70, 166, 96, 160);
-  c.bezierCurveTo(180, 140, 270, 104, 360, 90);
-  c.bezierCurveTo(430, 80, 500, 78, 560, 86);
-  c.bezierCurveTo(600, 92, 630, 106, 660, 124);
-  c.bezierCurveTo(740, 136, 830, 144, 890, 152);
-  c.bezierCurveTo(930, 158, 950, 170, 954, 190);
-  c.bezierCurveTo(958, 214, 952, 234, 936, 240);
-  c.lineTo(865, 240); c.arc(790, 240, 75, 0, Math.PI, true);
-  c.lineTo(285, 240); c.arc(210, 240, 75, 0, Math.PI, true);
-  c.closePath();
-}
-function wheel(c, x, y) {
-  c.fillStyle = '#0e1014'; c.beginPath(); c.arc(x, y, 60, 0, 6.3); c.fill();
-  c.strokeStyle = '#23262d'; c.lineWidth = 4; c.beginPath(); c.arc(x, y, 52, 0, 6.3); c.stroke();
-  const g = c.createRadialGradient(x - 12, y - 14, 4, x, y, 44); g.addColorStop(0, '#eef0f4'); g.addColorStop(1, '#6f7783');
-  c.fillStyle = g; c.beginPath(); c.arc(x, y, 43, 0, 6.3); c.fill();
-  c.fillStyle = '#1a1e26';
-  for (let s = 0; s < 5; s++) {
-    const a = s * Math.PI * 2 / 5 - Math.PI / 2 + Math.PI / 5;
-    c.beginPath();
-    c.moveTo(x + Math.cos(a - .3) * 15, y + Math.sin(a - .3) * 15);
-    c.lineTo(x + Math.cos(a - .42) * 38, y + Math.sin(a - .42) * 38);
-    c.arc(x, y, 38, a - .42, a + .42);
-    c.lineTo(x + Math.cos(a + .3) * 15, y + Math.sin(a + .3) * 15);
-    c.closePath(); c.fill();
-  }
-  c.fillStyle = '#2a2f38'; c.beginPath(); c.arc(x, y, 10, 0, 6.3); c.fill();
-  c.fillStyle = '#ff7a3d'; c.beginPath(); c.arc(x, y, 4, 0, 6.3); c.fill();
-}
-function drawCar(c, cx, groundY, w, paint, lights) {
-  const k = w / 1000;
-  c.save(); c.translate(cx - w / 2, groundY - 300 * k); c.scale(k, k);
-  const sh = c.createRadialGradient(500, 300, 40, 500, 300, 480); sh.addColorStop(0, 'rgba(0,0,0,.6)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
-  c.fillStyle = sh; c.beginPath(); c.ellipse(500, 300, 480, 24, 0, 0, 6.3); c.fill();
-  if (lights > 0) {
-    c.save(); c.globalCompositeOperation = 'lighter';
-    const bg = c.createLinearGradient(950, 0, 1700, 0); bg.addColorStop(0, `rgba(255,244,210,${.42 * lights})`); bg.addColorStop(1, 'rgba(255,244,210,0)');
-    c.fillStyle = bg; c.beginPath(); c.moveTo(948, 166); c.lineTo(1750, 90); c.lineTo(1750, 310); c.lineTo(948, 182); c.closePath(); c.fill();
-    const pool = c.createRadialGradient(1220, 300, 10, 1220, 300, 320); pool.addColorStop(0, `rgba(255,236,190,${.3 * lights})`); pool.addColorStop(1, 'rgba(255,236,190,0)');
-    c.fillStyle = pool; c.beginPath(); c.ellipse(1220, 300, 340, 30, 0, 0, 6.3); c.fill();
-    c.restore();
-  }
-  c.fillStyle = '#07090d'; c.beginPath(); c.arc(210, 240, 72, 0, 6.3); c.arc(790, 240, 72, 0, 6.3); c.fill();
-  bodyPath(c);
-  const g = c.createLinearGradient(0, 80, 0, 245);
-  g.addColorStop(0, mix(paint, '#ffffff', .35)); g.addColorStop(.42, paint); g.addColorStop(1, mix(paint, '#000000', .55));
-  c.fillStyle = g; c.fill();
-  c.save(); bodyPath(c); c.clip();
-  const band = c.createLinearGradient(0, 158, 0, 190); band.addColorStop(0, 'rgba(255,255,255,.28)'); band.addColorStop(1, 'rgba(255,255,255,0)');
-  c.fillStyle = band; c.fillRect(0, 158, 1000, 32);
-  c.fillStyle = 'rgba(0,0,0,.4)'; c.fillRect(0, 224, 1000, 30);
-  c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 2;
-  c.beginPath(); c.moveTo(262, 170); c.lineTo(270, 236); c.moveTo(426, 163); c.lineTo(432, 236); c.moveTo(652, 140); c.lineTo(664, 236); c.stroke();
-  c.restore();
-  // glass
-  c.beginPath(); c.moveTo(150, 162); c.bezierCurveTo(230, 138, 300, 112, 370, 100); c.bezierCurveTo(440, 90, 510, 90, 556, 96);
-  c.bezierCurveTo(590, 102, 615, 116, 636, 130); c.lineTo(612, 152); c.bezierCurveTo(450, 158, 300, 162, 160, 170); c.closePath();
-  const gl = c.createLinearGradient(0, 92, 0, 170); gl.addColorStop(0, '#2a3346'); gl.addColorStop(1, '#0a0e16');
-  c.fillStyle = gl; c.fill();
-  c.save(); c.clip(); c.fillStyle = 'rgba(255,255,255,.1)'; c.beginPath(); c.moveTo(300, 90); c.lineTo(360, 90); c.lineTo(290, 175); c.lineTo(230, 175); c.closePath(); c.fill();
-  c.beginPath(); c.moveTo(480, 90); c.lineTo(500, 90); c.lineTo(440, 175); c.lineTo(420, 175); c.closePath(); c.fill(); c.restore();
-  c.strokeStyle = '#0a0d14'; c.lineWidth = 10; c.beginPath(); c.moveTo(432, 94); c.lineTo(424, 160); c.stroke();
-  // mirror, handles
-  c.fillStyle = mix(paint, '#000000', .3); c.beginPath(); c.ellipse(648, 140, 18, 9, -.2, 0, 6.3); c.fill();
-  c.fillStyle = 'rgba(255,255,255,.28)'; c.fillRect(330, 182, 40, 5); c.fillRect(560, 177, 40, 5);
-  // lights
-  c.lineCap = 'round'; c.lineWidth = 6;
-  c.save(); if (lights > 0) { c.shadowColor = '#fff1c2'; c.shadowBlur = 24 * lights; }
-  c.strokeStyle = lights > 0 ? mix('#6b7280', '#fffbea', lights) : '#6b7280'; c.beginPath(); c.moveTo(880, 158); c.lineTo(946, 173); c.stroke(); c.restore();
-  c.save(); if (lights > 0) { c.shadowColor = '#ff3030'; c.shadowBlur = 18 * lights; }
-  c.strokeStyle = lights > 0 ? mix('#6e2020', '#ff4a4a', lights) : '#6e2020'; c.beginPath(); c.moveTo(60, 176); c.lineTo(104, 166); c.stroke(); c.restore();
-  wheel(c, 210, 240); wheel(c, 790, 240);
-  c.restore();
-}
-
-/* ---------- night street scene ---------- */
-const PAINTS = [
-  { name: '노을 오렌지', en: 'DUSK ORANGE', hex: '#e0662f' },
-  { name: '새벽 블루', en: 'DAWN BLUE', hex: '#2f5d8a' },
-  { name: '안개 화이트', en: 'MIST WHITE', hex: '#d9dde3' },
-  { name: '미드나잇 블랙', en: 'MIDNIGHT', hex: '#23262e' }
-];
-function renderScene(c, W, H, lights) {
-  const gy = H * .8, R = rng(42);
-  const sky = c.createLinearGradient(0, 0, 0, gy); sky.addColorStop(0, '#070b16'); sky.addColorStop(1, '#1b2338');
-  c.fillStyle = sky; c.fillRect(0, 0, W, gy);
-  const cols = ['255,190,120', '255,140,90', '150,190,255', '255,226,170'];
-  const bokeh = [];
-  for (let i = 0; i < 48; i++) {
-    const b = { x: R() * W, y: R() * gy * .92, r: 6 + R() * 26, c: cols[Math.floor(R() * cols.length)], a: .18 + R() * .25 };
-    bokeh.push(b);
-    const g = c.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
-    g.addColorStop(0, `rgba(${b.c},${b.a})`); g.addColorStop(.7, `rgba(${b.c},${b.a * .5})`); g.addColorStop(1, `rgba(${b.c},0)`);
-    c.fillStyle = g; c.beginPath(); c.arc(b.x, b.y, b.r, 0, 6.3); c.fill();
-  }
-  // street lamp
-  const lx = W * .13, ly = gy - H * .56;
-  c.strokeStyle = '#05070c'; c.lineWidth = 5; c.beginPath(); c.moveTo(lx, gy); c.lineTo(lx, ly); c.lineTo(lx + 40, ly); c.stroke();
-  const cone = c.createLinearGradient(0, ly, 0, gy); cone.addColorStop(0, 'rgba(255,214,150,.22)'); cone.addColorStop(1, 'rgba(255,214,150,0)');
-  c.fillStyle = cone; c.beginPath(); c.moveTo(lx + 30, ly + 4); c.lineTo(lx + 50, ly + 4); c.lineTo(lx + 200, gy); c.lineTo(lx - 120, gy); c.closePath(); c.fill();
-  const lamp = c.createRadialGradient(lx + 40, ly + 4, 0, lx + 40, ly + 4, 60); lamp.addColorStop(0, 'rgba(255,230,180,.9)'); lamp.addColorStop(1, 'rgba(255,230,180,0)');
-  c.fillStyle = lamp; c.beginPath(); c.arc(lx + 40, ly + 4, 60, 0, 6.3); c.fill();
-  // wet road
-  const road = c.createLinearGradient(0, gy, 0, H); road.addColorStop(0, '#121726'); road.addColorStop(1, '#06080e');
-  c.fillStyle = road; c.fillRect(0, gy, W, H - gy);
-  for (const b of bokeh) {
-    const ry = gy + (gy - b.y) * .22;
-    if (ry > H) continue;
-    c.fillStyle = `rgba(${b.c},${b.a * .35})`; c.beginPath(); c.ellipse(b.x, ry, b.r * .5, b.r * 1.8, 0, 0, 6.3); c.fill();
-  }
-  const carW = Math.min(W * .82, 1000, H * 1.5), cx = W * .47;
-  c.save(); c.translate(0, gy * 2); c.scale(1, -1); c.globalAlpha = .2; drawCar(c, cx, gy, carW, PAINTS[0].hex, lights); c.restore();
-  const fade = c.createLinearGradient(0, gy, 0, gy + carW * .22); fade.addColorStop(0, 'rgba(10,13,22,0)'); fade.addColorStop(1, 'rgba(8,10,16,.9)');
-  c.fillStyle = fade; c.fillRect(0, gy, W, H - gy);
-  drawCar(c, cx, gy, carW, PAINTS[0].hex, lights);
-  // rain
-  c.strokeStyle = 'rgba(200,215,240,.07)'; c.lineWidth = 1;
-  for (let i = 0; i < 140; i++) { const x = R() * W, y = R() * H, l = 10 + R() * 18; c.beginPath(); c.moveTo(x, y); c.lineTo(x - 3, y + l); c.stroke(); }
-}
-
-/* ---------- hero: fog, finger wiping, wiper ---------- */
-const hero = document.getElementById('hero'), sceneCv = document.getElementById('scene'), fogCv = document.getElementById('fog');
-const sctx = sceneCv.getContext('2d'), fctx = fogCv.getContext('2d');
-const wiper = document.getElementById('wiper'), handle = document.getElementById('handle');
-let W = 0, H = 0, dpr = 1, fogBase, mask, mctx, revealed = false, lights = 0, lightsT = 0, sceneDirty = true;
-let lastTouch = -1e9, drips = [], wipeY = 0, wipeAnim = null, started = false;
-
-function makeFogBase() {
-  fogBase = document.createElement('canvas'); fogBase.width = W * dpr; fogBase.height = H * dpr;
-  const c = fogBase.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
-  c.filter = 'blur(16px)'; c.drawImage(sceneCv, 0, 0, W, H); c.filter = 'none';
-  const tint = c.createLinearGradient(0, 0, 0, H); tint.addColorStop(0, 'rgba(214,222,232,.72)'); tint.addColorStop(1, 'rgba(190,200,214,.62)');
-  c.fillStyle = tint; c.fillRect(0, 0, W, H);
-  const R = rng(7);
-  for (let i = 0; i < W * H / 60; i++) { c.fillStyle = `rgba(255,255,255,${.08 + R() * .18})`; c.fillRect(R() * W, R() * H, 1.2, 1.2); }
-  for (let i = 0; i < W * H / 2400; i++) {
-    const x = R() * W, y = R() * H, r = .8 + R() * 2.6;
-    c.fillStyle = 'rgba(120,135,155,.25)'; c.beginPath(); c.arc(x + .6, y + .8, r, 0, 6.3); c.fill();
-    c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.arc(x, y, r, 0, 6.3); c.fill();
-  }
-}
-function resize() {
-  dpr = Math.min(devicePixelRatio || 1, 2);
-  const nw = hero.clientWidth, nh = hero.clientHeight;
-  if (nw === W && nh === H) return;
-  const old = mask; W = nw; H = nh;
-  for (const cv of [sceneCv, fogCv]) { cv.width = W * dpr; cv.height = H * dpr; }
-  sctx.setTransform(dpr, 0, 0, dpr, 0, 0); fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  renderScene(sctx, W, H, lights); makeFogBase();
-  mask = document.createElement('canvas'); mask.width = W * dpr; mask.height = H * dpr;
-  mctx = mask.getContext('2d'); mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  if (old) mctx.drawImage(old, 0, 0, W, H); else greet();
-}
-function greet() {
-  const draw = () => {
-    mctx.save(); mctx.strokeStyle = '#000'; mctx.lineCap = mctx.lineJoin = 'round';
-    mctx.shadowColor = '#000'; mctx.shadowBlur = 4;
-    const s = Math.min(W, H) / 5;
-    mctx.lineWidth = Math.max(5, s * .08);
-    mctx.font = `${s}px "Nanum Pen Script", cursive`;
-    mctx.strokeText('안녕?', W * .12, H * .42);
-    // little heart
-    const hx = W * .12 + s * 2.4, hy = H * .34, hs = s * .35;
-    mctx.beginPath(); mctx.moveTo(hx, hy + hs * .9);
-    mctx.bezierCurveTo(hx - hs * 1.4, hy, hx - hs * .6, hy - hs * .9, hx, hy - hs * .2);
-    mctx.bezierCurveTo(hx + hs * .6, hy - hs * .9, hx + hs * 1.4, hy, hx, hy + hs * .9); mctx.stroke();
-    mctx.restore();
-  };
-  (document.fonts && document.fonts.load ? document.fonts.load('80px "Nanum Pen Script"').catch(() => {}) : Promise.resolve()).then(draw);
-}
-
-function wipeLine(x0, y0, x1, y1) {
-  mctx.save(); mctx.globalCompositeOperation = 'source-over';
-  mctx.strokeStyle = '#000'; mctx.lineCap = mctx.lineJoin = 'round';
-  mctx.lineWidth = Math.max(26, Math.min(W, H) * .045); mctx.shadowColor = '#000'; mctx.shadowBlur = 10;
-  mctx.beginPath(); mctx.moveTo(x0, y0); mctx.lineTo(x1, y1); mctx.stroke(); mctx.restore();
-  if (!reduce && Math.random() < .06) drips.push({ x: x1 + (Math.random() - .5) * 16, y: y1 + 14, v: 18 + Math.random() * 30, life: 1.5 + Math.random() * 2.5 });
-}
-function wipeTo(y) {
-  mctx.save(); mctx.fillStyle = '#000'; mctx.fillRect(0, 0, W, y); mctx.restore();
-  wipeY = y; wiper.style.transform = `translateY(${y}px)`;
-}
-
-const xy = e => { const r = hero.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-let stroke = null, pulling = null;
-fogCv.addEventListener('pointerdown', e => {
-  if (revealed) return;
-  fogCv.setPointerCapture(e.pointerId);
-  const [x, y] = xy(e); stroke = { x0: x, y0: y, x, y }; wipeLine(x, y, x + .1, y + .1); lastTouch = performance.now(); started = true;
-});
-fogCv.addEventListener('pointermove', e => {
-  if (!stroke) return;
-  const [x, y] = xy(e); wipeLine(stroke.x, stroke.y, x, y); stroke.x = x; stroke.y = y; lastTouch = performance.now();
-});
-const endStroke = () => {
-  if (!stroke) return;
-  const dx = stroke.x - stroke.x0, dy = stroke.y - stroke.y0; stroke = null;
-  if (dy > H * .45 && dy > Math.abs(dx) * 2.2) autoWipe(); // one long swipe down works like the wiper
-};
-fogCv.addEventListener('pointerup', endStroke); fogCv.addEventListener('pointercancel', endStroke);
-
-handle.addEventListener('pointerdown', e => {
-  if (revealed) return;
-  e.preventDefault(); handle.setPointerCapture(e.pointerId);
-  pulling = { start: xy(e)[1] }; wiper.classList.add('active'); wipeAnim = null; started = true;
-});
-handle.addEventListener('pointermove', e => {
-  if (!pulling) return;
-  const y = clamp(xy(e)[1] - pulling.start + 8, 0, H);
-  if (y > wipeY) wipeTo(y); else { wipeY = y; wiper.style.transform = `translateY(${y}px)`; }
-  handle.style.transform = `translate(-50%, ${y}px)`; lastTouch = performance.now();
-});
-const endPull = () => {
-  if (!pulling) return; pulling = null;
-  if (wipeY > H * .35) autoWipe(); else wipeAnim = { from: wipeY, to: 0, t: 0, dur: .35, clear: false };
-};
-handle.addEventListener('pointerup', endPull); handle.addEventListener('pointercancel', endPull);
-handle.addEventListener('click', e => { if (e.detail === 0) autoWipe(); });
-
-function autoWipe() {
-  if (revealed) return;
-  wiper.classList.add('active');
-  wipeAnim = { from: wipeY, to: H, t: 0, dur: reduce ? .01 : .7, clear: true };
-}
-function reveal() {
-  revealed = true; hero.classList.add('clear'); wiper.classList.remove('active');
-  handle.style.transform = ''; lightsT = performance.now(); sceneDirty = true;
-}
-document.getElementById('refog').addEventListener('click', () => {
-  revealed = false; hero.classList.remove('clear'); lights = 0; sceneDirty = true;
-  mctx.clearRect(0, 0, W, H); wipeY = 0; wiper.style.transform = 'translateY(0)'; drips = [];
-});
-
-let last = performance.now();
-function frame(now) {
-  const dt = Math.min(.05, (now - last) / 1000); last = now;
-  if (wipeAnim) {
-    wipeAnim.t += dt / wipeAnim.dur;
-    const t = clamp(wipeAnim.t, 0, 1), e = 1 - Math.pow(1 - t, 3), y = wipeAnim.from + (wipeAnim.to - wipeAnim.from) * e;
-    if (wipeAnim.clear) wipeTo(y); else { wipeY = y; wiper.style.transform = `translateY(${y}px)`; }
-    handle.style.transform = wipeAnim.clear ? `translate(-50%, ${y}px)` : `translate(-50%, ${y}px)`;
-    if (t >= 1) { const done = wipeAnim.clear; wipeAnim = null; if (done) reveal(); else { wiper.classList.remove('active'); handle.style.transform = ''; } }
-  }
-  if (revealed && lights < 1) {
-    const t = (now - lightsT) / 1000 - .5;
-    lights = t < 0 ? 0 : reduce ? 1 : clamp(t / .9, 0, 1) * (t < .25 ? (Math.sin(t * 90) > 0 ? 1 : .3) : 1);
-    sceneDirty = true;
-  }
-  if (sceneDirty) { sctx.clearRect(0, 0, W, H); renderScene(sctx, W, H, lights); sceneDirty = false; }
-  if (!revealed) {
-    // condensation slowly comes back over drawings
-    if (started && now - lastTouch > 1800 && !pulling && !wipeAnim) {
-      mctx.save(); mctx.globalCompositeOperation = 'destination-out'; mctx.fillStyle = `rgba(0,0,0,${.35 * dt})`; mctx.fillRect(0, 0, W, H); mctx.restore();
-    }
-    for (const d of drips) {
-      const y0 = d.y; d.y += d.v * dt; d.life -= dt; d.v *= .995;
-      mctx.save(); mctx.strokeStyle = '#000'; mctx.lineWidth = 2.6; mctx.lineCap = 'round';
-      mctx.beginPath(); mctx.moveTo(d.x, y0); mctx.lineTo(d.x, d.y); mctx.stroke(); mctx.restore();
-    }
-    drips = drips.filter(d => d.life > 0 && d.y < H);
-    fctx.globalCompositeOperation = 'source-over'; fctx.clearRect(0, 0, W, H);
-    fctx.drawImage(fogBase, 0, 0, W, H);
-    fctx.globalCompositeOperation = 'destination-out'; fctx.drawImage(mask, 0, 0, W, H);
-    fctx.globalCompositeOperation = 'source-over';
-    fctx.fillStyle = 'rgba(235,242,250,.85)';
-    for (const d of drips) { fctx.beginPath(); fctx.arc(d.x, d.y, 3.2, 0, 6.3); fctx.fill(); }
-  }
-  requestAnimationFrame(frame);
-}
-
-/* ---------- paint studio ---------- */
-const studio = document.getElementById('studio'), stc = studio.getContext('2d'), swatches = document.getElementById('swatches');
-let paint = PAINTS[0].hex;
-function drawStudio() {
-  const d = Math.min(devicePixelRatio || 1, 2), w = studio.clientWidth, h = studio.clientHeight;
-  studio.width = w * d; studio.height = h * d; stc.setTransform(d, 0, 0, d, 0, 0);
-  const bg = stc.createRadialGradient(w * .5, h * .2, 10, w * .5, h * .5, w * .7); bg.addColorStop(0, '#2a3348'); bg.addColorStop(1, '#10141f');
-  stc.fillStyle = bg; stc.fillRect(0, 0, w, h);
-  const floor = stc.createLinearGradient(0, h * .78, 0, h); floor.addColorStop(0, 'rgba(255,255,255,.05)'); floor.addColorStop(1, 'rgba(0,0,0,0)');
-  stc.fillStyle = floor; stc.fillRect(0, h * .78, w, h * .22);
-  drawCar(stc, w * .5, h * .82, w * .86, paint, 0);
-}
-PAINTS.forEach((p, i) => {
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'swatch'; b.setAttribute('aria-pressed', i === 0);
-  b.innerHTML = `<i style="background:${p.hex}"></i><span></span><small>${p.en}</small>`; b.querySelector('span').textContent = p.name;
-  b.addEventListener('click', () => { paint = p.hex; swatches.querySelectorAll('.swatch').forEach(s => s.setAttribute('aria-pressed', s === b)); drawStudio(); });
-  swatches.append(b);
-});
-
-new ResizeObserver(() => { resize(); }).observe(hero);
-new ResizeObserver(drawStudio).observe(studio);
-resize(); drawStudio();
-requestAnimationFrame(frame);
-})();
-</script>
-
-<script>
-/* ===== S1-R race car (top-down, nose to +x, in a ~1000 x 470 box) shared by the anatomy story and the pit game ===== */
-const RC = (() => {
-  const OR = '#ff7a3d', CH = '#262a33', DK = '#0f1116', MT = '#8d95a3';
-  function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
-  const WHEELS = [
-    { id: 'FL', name: '왼쪽 앞', x: 330, s: -1, w: 120, h: 72, key: 'w', off: [130, -150] },
-    { id: 'FR', name: '오른쪽 앞', x: 330, s: 1, w: 120, h: 72, key: 's', off: [130, 150] },
-    { id: 'RL', name: '왼쪽 뒤', x: -330, s: -1, w: 140, h: 84, key: 'q', off: [-200, -150] },
-    { id: 'RR', name: '오른쪽 뒤', x: -330, s: 1, w: 140, h: 84, key: 'a', off: [-200, 150] }
-  ];
-  const wy = w => w.s * (w.id[0] === 'F' ? 190 : 192);
-  function tire(c, x, y, w, h, worn) {
-    rr(c, x - w / 2, y - h / 2, w, h, 14); c.fillStyle = '#15171c'; c.fill();
-    c.strokeStyle = 'rgba(255,255,255,.06)'; c.lineWidth = 2;
-    for (let i = -w / 2 + 12; i < w / 2 - 8; i += 12) { c.beginPath(); c.moveTo(x + i, y - h / 2 + 8); c.lineTo(x + i, y + h / 2 - 8); c.stroke(); }
-    c.strokeStyle = worn ? '#7c818b' : '#ff3b30'; c.lineWidth = 4;
-    c.beginPath(); c.moveTo(x - w / 2 + 14, y - h / 2 + 7); c.lineTo(x + w / 2 - 14, y - h / 2 + 7); c.moveTo(x - w / 2 + 14, y + h / 2 - 7); c.lineTo(x + w / 2 - 14, y + h / 2 - 7); c.stroke();
-    if (worn) { c.fillStyle = 'rgba(160,150,130,.18)'; for (let i = 0; i < 5; i++) { c.beginPath(); c.ellipse(x - w / 3 + i * w / 6, y + (i % 2 ? 8 : -6), 9, 5, 0, 0, 6.3); c.fill(); } }
-  }
-  const SUSP = { F: [[215, 40], [275, 42]], R: [[-250, 62], [-195, 62]] };
-  function suspension(c, w) {
-    c.strokeStyle = '#3a3f4b'; c.lineWidth = 7; c.lineCap = 'round';
-    for (const [ax, ay] of SUSP[w.id[0]]) { c.beginPath(); c.moveTo(w.x, wy(w)); c.lineTo(ax, w.s * ay); c.stroke(); }
-  }
-  function mono(c) {
-    c.beginPath(); c.moveTo(250, -34); c.lineTo(120, -52); c.lineTo(-140, -62); c.lineTo(-140, 62); c.lineTo(120, 52); c.lineTo(250, 34); c.closePath();
-    c.fillStyle = CH; c.fill();
-    c.strokeStyle = OR; c.lineWidth = 8; c.beginPath(); c.moveTo(240, 0); c.lineTo(110, 0); c.stroke();
-    c.fillStyle = DK; c.beginPath(); c.ellipse(40, 0, 72, 34, 0, 0, 6.3); c.fill();
-    c.fillStyle = '#f2f3f5'; c.beginPath(); c.arc(22, 0, 21, 0, 6.3); c.fill();
-    c.fillStyle = OR; c.fillRect(30, -14, 9, 28);
-  }
-  function halo(c) {
-    c.strokeStyle = MT; c.lineWidth = 9; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(-5, -36); c.quadraticCurveTo(95, -44, 110, 0); c.quadraticCurveTo(95, 44, -5, 36); c.stroke();
-    c.beginPath(); c.moveTo(110, 0); c.lineTo(138, 0); c.stroke();
-  }
-  function pods(c) {
-    for (const s of [-1, 1]) {
-      c.beginPath(); c.moveTo(95, s * 54); c.quadraticCurveTo(60, s * 135, 0, s * 138); c.lineTo(-200, s * 138); c.quadraticCurveTo(-280, s * 130, -290, s * 64); c.lineTo(-140, s * 62); c.closePath();
-      const g = c.createLinearGradient(0, s * 54, 0, s * 140); g.addColorStop(0, '#ff9a66'); g.addColorStop(1, '#d9541c');
-      c.fillStyle = g; c.fill();
-      c.fillStyle = DK; c.fillRect(28, s > 0 ? 80 : -128, 26, 48);
-      c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-20, s * 100); c.lineTo(-240, s * 96); c.stroke();
-    }
-  }
-  function pu(c) {
-    rr(c, -330, -50, 210, 100, 14);
-    const g = c.createLinearGradient(0, -50, 0, 50); g.addColorStop(0, '#a9b0bc'); g.addColorStop(1, '#5e6673'); c.fillStyle = g; c.fill();
-    c.strokeStyle = 'rgba(15,17,22,.5)'; c.lineWidth = 2;
-    for (let x = -300; x < -130; x += 22) { c.beginPath(); c.moveTo(x, -42); c.lineTo(x, 42); c.stroke(); }
-    c.beginPath(); c.moveTo(-326, 0); c.lineTo(-124, 0); c.stroke();
-    c.fillStyle = '#3d434f'; for (const s of [-1, 1]) { c.beginPath(); c.arc(-300, s * 28, 16, 0, 6.3); c.fill(); }
-    c.strokeStyle = OR; c.lineWidth = 4; c.beginPath(); c.moveTo(-284, -28); c.bezierCurveTo(-240, -60, -180, -20, -130, -30); c.moveTo(-284, 28); c.bezierCurveTo(-240, 60, -180, 20, -130, 30); c.stroke();
-  }
-  function cover(c) {
-    c.beginPath(); c.moveTo(-140, -62); c.lineTo(-420, -28); c.quadraticCurveTo(-446, 0, -420, 28); c.lineTo(-140, 62); c.closePath();
-    c.fillStyle = CH; c.fill();
-    c.strokeStyle = OR; c.lineWidth = 6; c.beginPath(); c.moveTo(-180, 0); c.lineTo(-428, 0); c.stroke();
-    c.fillStyle = DK; c.beginPath(); c.ellipse(-158, 0, 16, 22, 0, 0, 6.3); c.fill();
-    c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 3; c.beginPath(); c.moveTo(-160, -48); c.lineTo(-400, -22); c.stroke();
-  }
-  function nose(c) {
-    c.beginPath(); c.moveTo(250, -34); c.quadraticCurveTo(400, -26, 442, 0); c.quadraticCurveTo(400, 26, 250, 34); c.closePath();
-    const g = c.createLinearGradient(250, 0, 442, 0); g.addColorStop(0, CH); g.addColorStop(.25, OR); g.addColorStop(1, '#e8602a'); c.fillStyle = g; c.fill();
-  }
-  function fwing(c) {
-    rr(c, 405, -186, 70, 372, 8); c.fillStyle = CH; c.fill();
-    c.strokeStyle = OR; c.lineWidth = 3; c.beginPath(); c.moveTo(430, -178); c.lineTo(430, 178); c.moveTo(455, -178); c.lineTo(455, 178); c.stroke();
-    c.fillStyle = OR; rr(c, 395, -199, 86, 14, 4); c.fill(); rr(c, 395, 185, 86, 14, 4); c.fill();
-  }
-  function rwing(c) {
-    rr(c, -500, -150, 50, 300, 8); c.fillStyle = CH; c.fill();
-    c.strokeStyle = MT; c.lineWidth = 3; c.beginPath(); c.moveTo(-475, -142); c.lineTo(-475, 142); c.stroke();
-    c.fillStyle = OR; rr(c, -507, -163, 64, 14, 4); c.fill(); rr(c, -507, 149, 64, 14, 4); c.fill();
-  }
-  const PARTS = [
-    { id: 'wing', name: '프런트 윙', en: 'FRONT WING', off: [230, 0], rot: .12, c: [438, 0], draw: fwing,
-      desc: '공기를 아래로 눌러 앞바퀴를 노면에 붙여요. 날개 각도를 0.5도만 바꿔도 코너 속도가 달라져요.', spec: '탄소섬유 · 4.2kg · 폭 1,800mm' },
-    { id: 'nose', name: '노즈콘', en: 'NOSE CONE', off: [150, 0], rot: -.05, c: [345, 0], draw: nose,
-      desc: '부딪히면 가장 먼저 찌그러져 충격을 흡수해요. 속이 벌집 구조라 가볍고 단단해요.', spec: '충돌 흡수 구조 · 1.9kg' },
-    { id: 'cockpit', name: '콕핏과 헤일로', en: 'COCKPIT & HALO', off: [0, 0], rot: 0, c: [55, 0], draw: mono,
-      desc: '드라이버가 앉는 생존 셀이에요. 머리 위 헤일로가 날아오는 파편과 전복 충격을 막아요.', spec: '티타늄 헤일로 7kg · 12톤 하중을 견뎌요' },
-    { id: 'pods', name: '사이드포드', en: 'SIDEPODS', off: [110, 120], rot: .06, c: [-90, 98], draw: null,
-      desc: '양옆으로 공기를 받아 배터리와 모터를 식혀요. 아래를 깎아 내서 뒤로 가는 공기 흐름을 정리해요.', spec: '냉각 흡입구 2개 · 라디에이터 내장' },
-    { id: 'pu', name: '파워 유닛', en: 'POWER UNIT', off: [-80, 280], rot: -.08, c: [-225, 0], draw: pu,
-      desc: 'S1의 배터리 셀 기술을 서킷용으로 줄였어요. 두 개의 모터가 뒷바퀴를 하나씩 따로 굴려요.', spec: '최고출력 600kW · 배터리 52kWh' },
-    { id: 'cover', name: '엔진 커버', en: 'ENGINE COVER', off: [-20, -270], rot: .1, c: [-290, 0], draw: cover,
-      desc: '파워 유닛을 덮고 공기를 리어 윙까지 매끄럽게 보내요. 가운데 지느러미가 옆바람에도 차를 곧게 세워요.', spec: '샤크핀 · 3.1kg' },
-    { id: 'rear', name: '리어 윙', en: 'REAR WING', off: [-200, 0], rot: -.1, c: [-475, 0], draw: rwing,
-      desc: '차 뒤를 눌러 가속할 때 뒷바퀴가 미끄러지지 않게 해요. 직선에서는 윗날개가 열려 공기 저항을 줄여요.', spec: 'DRS를 열면 최고속도 +12km/h' },
-    { id: 'tires', name: '타이어와 서스펜션', en: 'TIRES & SUSPENSION', off: [0, 0], rot: 0, c: [330, -190], draw: null,
-      desc: '바퀴 하나가 노면에 닿는 면적은 손바닥 네 개 정도예요. 100℃ 안팎으로 달궈졌을 때 가장 잘 붙어요.', spec: '소프트 컴파운드 · 18인치 · 적정 온도 90–110℃' }
-  ];
-  const byId = Object.fromEntries(PARTS.map(p => [p.id, p]));
-  /* opts: e (explode 0..1), focus (part id or null), tires: [{slide 0..1, worn}] per WHEELS, lit: wheel index, t: time */
-  function draw(c, o) {
-    const e = o.e || 0, focus = o.focus || null;
-    const group = (id, fn, dx = 0, dy = 0, rot = 0) => {
-      c.save();
-      if (focus && focus !== id) c.globalAlpha = .26;
-      c.translate(dx * e, dy * e); if (rot) c.rotate(rot * e);
-      if (focus === id) { c.shadowColor = 'rgba(255,122,61,.7)'; c.shadowBlur = 26; }
-      fn(); c.restore();
-    };
-    // tires + suspension
-    WHEELS.forEach((w, i) => group('tires', () => {
-      suspension(c, w);
-      const st = o.tires ? o.tires[i] : { slide: 0, worn: false };
-      const sl = st.slide * 110 * w.s;
-      c.globalAlpha *= 1 - st.slide * .55;
-      tire(c, w.x, wy(w) + sl, w.w, w.h, st.worn);
-      if (o.lit === i) {
-        c.globalAlpha = 1; c.shadowBlur = 0;
-        c.strokeStyle = `rgba(255,210,61,${.6 + .4 * Math.sin((o.t || 0) * 12)})`; c.lineWidth = 6;
-        rr(c, w.x - w.w / 2 - 12, wy(w) + sl - w.h / 2 - 12, w.w + 24, w.h + 24, 20); c.stroke();
-      }
-    }, w.off[0], w.off[1]));
-    group('pu', pu, ...byId.pu.off, byId.pu.rot);
-    group('cockpit', mono);
-    c.save(); if (focus && focus !== 'pods') c.globalAlpha = .26;
-    if (focus === 'pods') { c.shadowColor = 'rgba(255,122,61,.7)'; c.shadowBlur = 26; }
-    for (const s of [-1, 1]) {
-      c.save(); c.translate(110 * e, s * 120 * e); c.rotate(s * .06 * e);
-      c.beginPath(); c.rect(-400, s > 0 ? 0 : -200, 600, 200); c.clip(); pods(c); c.restore();
-    }
-    c.restore();
-    group('cover', cover, ...byId.cover.off, byId.cover.rot);
-    group('nose', nose, ...byId.nose.off, byId.nose.rot);
-    group('wing', fwing, ...byId.wing.off, byId.wing.rot);
-    group('rear', rwing, ...byId.rear.off, byId.rear.rot);
-    // halo lifts off the cockpit: grows and casts a shadow
-    group('cockpit', () => {
-      const k = 1 + .28 * e;
-      c.save(); c.translate(52, 0); c.scale(k, k); c.translate(-52, 0);
-      if (e > 0) { c.save(); c.translate(14 * e, 18 * e); c.globalAlpha *= .35; c.strokeStyle = '#000'; halo(c); c.restore(); }
-      halo(c); c.restore();
-    });
-  }
-  return { draw, PARTS, WHEELS, wy };
-})();
-
-/* ===== anatomy scroll story ===== */
-(() => {
-  const story = document.getElementById('anatomy'), cv = document.getElementById('xcv'), c = cv.getContext('2d');
-  const intro = document.getElementById('xintro'), panel = document.getElementById('xpanel');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
-  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const P = RC.PARTS, N = P.length;
-  let W = 0, H = 0, dpr = 1, step = 400, narrow = false, ps = -1, shown = -2;
-  function layout() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
-    narrow = W < 820; step = Math.max(260, innerHeight * .6);
-    story.style.height = `${(N + 3.2) * step + H}px`;
-  }
-  const progress = () => -story.getBoundingClientRect().top / step - 1;
-  function setPanel(i) {
-    if (i === shown) return; shown = i;
-    if (i < 0) { panel.hidden = true; return; }
-    const p = P[i]; panel.hidden = false;
-    document.getElementById('xNo').textContent = String(i + 1).padStart(2, '0');
-    document.getElementById('xEn').textContent = p.en;
-    document.getElementById('xName').textContent = p.name;
-    document.getElementById('xDesc').textContent = p.desc;
-    document.getElementById('xSpec').textContent = p.spec;
-    panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
-  }
-  let last = performance.now();
-  function frame(now) {
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
-    const p = clamp(progress(), -1, N + 2.2);
-    ps = reduce ? p : ps + (p - ps) * Math.min(1, dt * 8);
-    const e = ease(clamp(ps, 0, 1)) * (1 - ease(clamp(ps - N - 1, 0, 1)));
-    const fi = ps >= 1 && ps < N + 1 ? Math.min(N - 1, Math.floor(ps - 1)) : -1;
-    // fit: assembled box ~ x[-507,481] y[-234,234], exploded ~ x[-707,711] y[-384,384]
-    const bw = lerp(990, 1420, e), bh = lerp(470, 770, e);
-    const aw = narrow ? W * .94 : W * .6, ah = narrow ? H * .5 : H * .78;
-    const k = Math.min(aw / bw, ah / bh);
-    const cx = narrow ? W * .5 : W * .36, cy = narrow ? H * .36 : H * .5;
-    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
-    c.save(); c.translate(cx, cy); c.scale(k, k);
-    RC.draw(c, { e, focus: fi >= 0 ? P[fi].id : null });
-    c.restore();
-    setPanel(fi);
-    if (fi >= 0 && !narrow) {
-      const part = P[fi];
-      const px = cx + (part.c[0] + part.off[0] * e + (part.id === 'tires' ? 130 * e : 0)) * k;
-      const py = cy + (part.c[1] * (part.id === 'pods' ? -1 : 1) + (part.id === 'pods' ? -120 : part.id === 'tires' ? -150 : part.off[1]) * e) * k;
-      const pr = panel.getBoundingClientRect(), cr = cv.getBoundingClientRect();
-      const x2 = pr.left - cr.left - 14, y2 = pr.top - cr.top + 24;
-      if (x2 > px + 20) {
-        c.setLineDash([3, 6]); c.strokeStyle = 'rgba(255,122,61,.75)'; c.lineWidth = 1.6;
-        c.beginPath(); c.moveTo(px, py); c.lineTo(px + (x2 - px) * .55, y2); c.lineTo(x2, y2); c.stroke(); c.setLineDash([]);
-        c.fillStyle = '#ff7a3d'; c.beginPath(); c.arc(px, py, 5, 0, 6.3); c.fill();
-      }
-    }
-    const io = clamp((-ps - .05) / .55, 0, 1);
-    intro.style.opacity = io; intro.hidden = io <= 0;
-    requestAnimationFrame(frame);
-  }
-  addEventListener('resize', layout); layout();
-  ps = clamp(progress(), -1, N + 2.2);
-  requestAnimationFrame(frame);
-})();
-
-/* ===== pit stop game ===== */
-(() => {
-  const cv = document.getElementById('pcv'), c = cv.getContext('2d'), stage = document.getElementById('pitstage');
-  const lightsEl = document.getElementById('lights'), lamps = [...lightsEl.children];
-  const timerEl = document.getElementById('ptimer'), msg = document.getElementById('pmsg');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const WH = RC.WHEELS;
-  const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
-  let best = store.get('noeul-pit-best', null), recent = store.get('noeul-pit-recent', []);
-  let W = 0, H = 0, dpr = 1, k = 1, cx = 0, cy = 0;
-  let state = 'idle', t0 = 0, penalty = 0, seq = [], si = 0, tires = [], splits = [], cdTimer = [], exitT = 0, now = 0, flash = null;
-
-  function fresh() { tires = WH.map(() => ({ slide: 0, target: 0, worn: true, stage: 0 })); }
-  fresh();
-  function layout() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
-    k = Math.min(W * .9 / 1020, H * .86 / 700); cx = W * .5; cy = H * .54;
-  }
-  function fmt(s) { return s == null ? '–' : s.toFixed(3); }
-  function grade(s) { return s < 2.2 ? '월드 클래스 피트 크루' : s < 3 ? '프로 메카닉' : s < 4.5 ? '정비 견습생' : '느긋한 일요일 정비'; }
-  function renderRecords() {
-    document.getElementById('pBest').textContent = best == null ? '–' : `${fmt(best)}초`;
-    const ol = document.getElementById('pRecent'); ol.innerHTML = '';
-    for (let i = 0; i < 5; i++) { const li = document.createElement('li'); li.textContent = recent[i] != null ? recent[i].toFixed(2) : '–'; ol.append(li); }
-  }
-  function showMsg(title, text, btn) {
-    document.getElementById('pmsgTitle').textContent = title; document.getElementById('pmsgText').textContent = text;
-    document.getElementById('pstart').firstChild.textContent = btn + ' '; msg.hidden = false;
-  }
-  function start() {
-    if (state === 'countdown' || state === 'run') return;
-    fresh(); exitT = 0; penalty = 0; splits = []; si = 0;
-    seq = [0, 1, 2, 3].sort(() => Math.random() - .5);
-    msg.hidden = true; state = 'countdown'; timerEl.textContent = '0.000';
-    lightsEl.classList.remove('go'); lamps.forEach(l => l.classList.remove('on'));
-    const gap = reduce ? 300 : 450;
-    lamps.forEach((l, i) => cdTimer.push(setTimeout(() => l.classList.add('on'), gap * (i + 1))));
-    cdTimer.push(setTimeout(() => {
-      lamps.forEach(l => l.classList.remove('on')); lightsEl.classList.add('go');
-      state = 'run'; t0 = performance.now();
-    }, gap * 3 + 300 + Math.random() * 700));
-  }
-  function falseStart() {
-    cdTimer.forEach(clearTimeout); cdTimer = []; state = 'idle';
-    lamps.forEach(l => l.classList.remove('on'));
-    showMsg('부정 출발!', '빨간불이 모두 꺼진 다음에 눌러요.', '다시 피트 인');
-  }
-  function hit(i) {
-    if (state === 'idle' || state === 'done') { start(); return; }
-    if (state === 'countdown') { falseStart(); return; }
-    if (state !== 'run') return;
-    const cur = seq[si];
-    if (i !== cur) {
-      penalty += .5; flash = { i, t: now };
-      if (!reduce) { stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake'); }
-      return;
-    }
-    const tr = tires[i];
-    if (tr.stage === 0) { tr.stage = 1; tr.target = 1; }
-    else { tr.stage = 2; tr.worn = false; tr.slide = 1; tr.target = 0; splits.push({ name: WH[i].name, t: (performance.now() - t0) / 1000 + penalty }); si++; if (si === 4) finish(); }
-  }
-  function finish() {
-    const time = (performance.now() - t0) / 1000 + penalty;
-    state = 'exit'; exitT = 0; timerEl.textContent = time.toFixed(3);
-    const isBest = best == null || time < best;
-    if (isBest) best = time;
-    recent = [time, ...recent].slice(0, 5);
-    store.set('noeul-pit-best', best); store.set('noeul-pit-recent', recent);
-    document.getElementById('pLast').textContent = `${fmt(time)}초`;
-    document.getElementById('pGrade').textContent = grade(time) + (penalty ? ` · 벌점 +${penalty.toFixed(1)}초` : '');
-    const ol = document.getElementById('pSplits'); ol.innerHTML = '';
-    splits.forEach(s => { const li = document.createElement('li'); li.innerHTML = '<span></span><span></span>'; li.firstChild.textContent = s.name; li.lastChild.textContent = s.t.toFixed(3); ol.append(li); });
-    renderRecords();
-    setTimeout(() => { state = 'done'; showMsg(isBest ? `새 최고 기록 ${fmt(time)}초` : `${fmt(time)}초`, grade(time), '한 번 더'); fresh(); lightsEl.classList.remove('go'); }, reduce ? 200 : 1100);
-  }
-
-  // input: nearest wheel to the tap
-  cv.addEventListener('pointerdown', e => {
-    e.preventDefault();
-    if (state === 'idle' || state === 'done') { start(); return; }
-    const r = cv.getBoundingClientRect(), x = (e.clientX - r.left - cx) / k, y = (e.clientY - r.top - cy) / k;
-    let bi = -1, bd = Infinity;
-    WH.forEach((w, i) => { const d = Math.hypot(x - w.x, (y - RC.wy(w)) * 1.3); if (d < bd) { bd = d; bi = i; } });
-    if (state === 'countdown') { falseStart(); return; }
-    if (bd < 260) hit(bi);
-  });
-  document.getElementById('pstart').addEventListener('click', start);
-  addEventListener('keydown', e => {
-    const r = stage.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;
-    if (e.target.closest && e.target.closest('input, textarea, button:not(#pstart)')) return;
-    const key = e.key.toLowerCase();
-    if (key === ' ' || key === 'enter') { e.preventDefault(); if (state === 'countdown') falseStart(); else if (state === 'idle' || state === 'done') start(); return; }
-    const i = WH.findIndex(w => w.key === key);
-    if (i >= 0) { e.preventDefault(); hit(i); }
-  });
-
-  function drawPit() {
-    // pit lane floor
-    c.fillStyle = '#1a1f2b'; c.fillRect(0, 0, W, H);
-    c.save(); c.translate(cx, cy); c.scale(k, k);
-    c.fillStyle = 'rgba(255,255,255,.04)'; c.fillRect(-520, -300, 1040, 600);
-    c.strokeStyle = 'rgba(255,210,61,.5)'; c.lineWidth = 6; c.setLineDash([30, 22]);
-    c.strokeRect(-520, -300, 1040, 600); c.setLineDash([]);
-    c.fillStyle = 'rgba(255,255,255,.18)'; c.font = '600 46px Saira, sans-serif'; c.textAlign = 'center';
-    c.fillText('NOEUL', -40, 280);
-    // crew next to each wheel
-    WH.forEach((w, i) => {
-      const active = state === 'run' && seq[si] === i, y = RC.wy(w) + w.s * 150 + (active ? Math.sin(now / 60) * 4 : 0);
-      c.fillStyle = '#1b1f27'; c.strokeStyle = '#ff7a3d'; c.lineWidth = 4;
-      c.beginPath(); c.arc(w.x, y, 24, 0, 6.3); c.fill(); c.stroke();
-      c.fillStyle = active ? '#ffd23d' : '#ff7a3d'; c.beginPath(); c.arc(w.x, y, 12, 0, 6.3); c.fill();
-      // spare tire waiting
-      if (tires[i].stage < 2) { c.globalAlpha = .9; c.fillStyle = '#15171c'; c.beginPath(); c.ellipse(w.x + (w.x > 0 ? 70 : -70), y, 34, 22, 0, 0, 6.3); c.fill(); c.strokeStyle = '#ff3b30'; c.lineWidth = 3; c.stroke(); c.globalAlpha = 1; }
-      if (matchMedia('(hover: hover)').matches) {
-        c.fillStyle = 'rgba(233,237,245,.85)'; c.font = '600 30px Saira, sans-serif'; c.fillText(w.key.toUpperCase(), w.x + (w.x > 0 ? -70 : 70), y + 10);
-      }
-    });
-    const ex = state === 'exit' ? Math.pow(exitT, 2.2) * 1400 : 0;
-    c.save(); c.translate(ex, 0);
-    RC.draw(c, { e: 0, tires, lit: state === 'run' ? seq[si] : -1, t: now / 1000 });
-    if (flash && now - flash.t < 300) {
-      const w = WH[flash.i]; c.strokeStyle = 'rgba(255,60,60,.9)'; c.lineWidth = 8;
-      c.strokeRect(w.x - w.w / 2 - 16, RC.wy(w) - w.h / 2 - 16, w.w + 32, w.h + 32);
-    }
-    c.restore();
-    c.restore();
-  }
-  let last = performance.now();
-  function frame(t) {
-    const dt = Math.min(.05, (t - last) / 1000); last = t; now = t;
-    for (const tr of tires) tr.slide += (tr.target - tr.slide) * Math.min(1, dt * (reduce ? 60 : 22));
-    if (state === 'run') timerEl.textContent = ((t - t0) / 1000 + penalty).toFixed(3);
-    if (state === 'exit') exitT = Math.min(1, exitT + dt * 1.1);
-    c.setTransform(dpr, 0, 0, dpr, 0, 0); drawPit();
-    requestAnimationFrame(frame);
-  }
-  new ResizeObserver(layout).observe(cv); layout();
-  renderRecords();
-  if (best != null) document.getElementById('pmsgText').textContent = `내 최고 기록은 ${fmt(best)}초예요. 깰 수 있을까요?`;
-  requestAnimationFrame(frame);
-})();
-</script>
-
+<script src="data.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
