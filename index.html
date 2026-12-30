@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>REWIND Y2K | 1998–2004 영화와 드라마 명작 회전 전시관</title>
+<title>REWIND Y2K | 1998–2004 영화와 드라마 명작 회랑</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@
   <button data-view="list">목록</button>
 </div>
 
-<main id="stage" class="stage" aria-label="Y2K 시대 회전 전시관">
+<main id="stage" class="stage" aria-label="Y2K 시대 명작 회랑">
   <div class="viewport" id="viewport">
     <div class="world" id="world"></div>
   </div>
@@ -38,7 +38,7 @@
 </main>
 
 <section class="hud" aria-live="polite">
-  <p class="kicker" id="hudKicker">돌려보는 중</p>
+  <p class="kicker" id="hudKicker">당신은 지나가고 있습니다</p>
   <h1 id="hudTitle">REWIND Y2K</h1>
   <button class="hud-link" id="hudLink">컬렉션 보기 →</button>
 </section>
@@ -50,7 +50,7 @@
     <button id="prevBtn" aria-label="이전 작품">←</button>
     <button id="nextBtn" aria-label="다음 작품">→</button>
   </div>
-  <p>스크롤하거나 드래그하여 돌려보세요.<br>포스터를 클릭하면 자세히 볼 수 있습니다.</p>
+  <p>스크롤하거나 드래그하여 이동하세요.<br>포스터를 클릭하면 자세히 볼 수 있습니다.</p>
 </div>
 
 <section class="list" id="list" hidden>
@@ -62,7 +62,7 @@
     <div class="list-tools">
       <div class="chips" id="listChips"></div>
       <select id="sortSel" aria-label="정렬">
-        <option value="hall">전시 순서</option>
+        <option value="hall">회랑 순서</option>
         <option value="year">연도 오름차순</option>
         <option value="yeard">연도 내림차순</option>
       </select>
@@ -87,7 +87,7 @@
       <p class="d-desc" id="dDesc"></p>
       <div class="d-actions">
         <button class="pill solid" id="dSave">♡ 보관함에 담기</button>
-        <button class="pill" id="dWalk">전시관에서 보기</button>
+        <button class="pill" id="dWalk">회랑에서 보기</button>
       </div>
       <div class="d-nav">
         <button id="dPrev">← 이전</button>
