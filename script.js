@@ -176,73 +176,73 @@
     return svg;
   }
 
-  /* ================= corridor (walk-through) ================= */
-  // A straight gallery hall. The camera walks down -z; works hang on both
-  // walls, come toward you and slip past behind as you scroll. Each year
-  // opens with a doorway you walk through.
-  const HALL_W = 1500, FLOOR_Y = 470, CEIL_Y = -700, HALL_H = FLOOR_Y - CEIL_Y;
-  const SEG = 600, FAR = 7600;
-  const WORK_STEP = 640, DOOR_BEFORE = 900, DOOR_AFTER = 1150, VIEW = 950, DOOR_VIEW = 1500;
+  /* ================= rotunda ================= */
+  // One round exhibition hall. You stand in the middle and turn; each year's
+  // works hang around the curved wall. Turning past the last work of a year,
+  // its works fade out and the next year's fade in on the same wall.
+  const SIDES = 24, APO = 1400, FLOOR_Y = 520, CEIL_Y = -720, WALL_H = FLOOR_Y - CEIL_Y;
+  const WORK_D = 1300, TITLE_D = 1180, INNER = 520;
+  const PANEL_W = 2 * APO * Math.tan(Math.PI / SIDES);
+  const SHELL_VIS = 64, ITEM_VIS = 66;
   let P = 1000;
 
   const world = $('#world'), viewport = $('#viewport'), stage = $('#stage');
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const wrap = (x) => ((x + 180) % 360 + 360) % 360 - 180;
+  const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+
+  // angles are "global": year ci spans 360*ci .. 360*(ci+1), so turning
+  // past the end of one year carries straight on into the next
   const slots = [];
-  let s = 400;
-  COLLECTIONS.forEach((c, ci) => {
-    if (ci) s += DOOR_BEFORE;
-    slots.push({ kind: 'title', col: c, ci, z: -s, stop: s - DOOR_VIEW });
-    s += DOOR_AFTER;
-    c.works.forEach((w, i) => {
-      const side = i % 2 ? 1 : -1;
-      slots.push({ kind: 'work', w, col: c, ci, z: -s, side, stop: s - VIEW });
-      s += WORK_STEP;
-    });
+  const rooms = COLLECTIONS.map((c, ci) => {
+    const base = 360 * ci, step = 360 / (c.works.length + 2);
+    slots.push({ kind: 'title', col: c, ci, a: base });
+    c.works.forEach((w, i) => slots.push({ kind: 'work', w, col: c, ci, a: base + step * (1.5 + i) }));
+    const last = base + step * (c.works.length + 0.5), next = base + 360, gap = next - last;
+    return { ci, lo: last + gap * 0.2, hi: next - gap * 0.2 };
   });
-  const HALL_LEN = s + 2400;
+  slots.forEach((sl) => (sl.stop = sl.a));
   const stops = slots.map((x) => x.stop);
   const minC = stops[0], maxC = stops[stops.length - 1];
   const slotOf = new Map(slots.filter((x) => x.kind === 'work').map((x) => [x.w.id, x]));
 
-  // hall surfaces in short segments so the ones behind the camera can be hidden
-  const segs = [];
+  // the round shell: wall panels plus floor and ceiling wedges
+  const shell = [];
   const frag = document.createDocumentFragment();
-  const addSeg = (cls, w, h, tf, z) => {
+  const addShell = (cls, w, h, tf, a, clip) => {
     const el = document.createElement('div');
     el.className = 'seg ' + cls;
     el.style.width = w + 'px';
     el.style.height = h + 'px';
     el.style.margin = `${-h / 2}px 0 0 ${-w / 2}px`;
     el.style.transform = tf;
+    if (clip) el.style.clipPath = clip;
     el.style.visibility = 'hidden';
     frag.appendChild(el);
-    segs.push({ el, z, vis: false });
+    shell.push({ el, a, vis: false });
   };
-  for (let z0 = 0; z0 > -HALL_LEN; z0 -= SEG) {
-    const zc = z0 - SEG / 2, my = (FLOOR_Y + CEIL_Y) / 2;
-    addSeg('floor', HALL_W + 4, SEG + 2, `translate3d(0, ${FLOOR_Y}px, ${zc}px) rotateX(90deg)`, zc);
-    addSeg('ceil', HALL_W + 4, SEG + 2, `translate3d(0, ${CEIL_Y}px, ${zc}px) rotateX(-90deg)`, zc);
-    addSeg('wall left', SEG + 2, HALL_H, `translate3d(${-HALL_W / 2}px, ${my}px, ${zc}px) rotateY(90deg)`, zc);
-    addSeg('wall right', SEG + 2, HALL_H, `translate3d(${HALL_W / 2}px, ${my}px, ${zc}px) rotateY(-90deg)`, zc);
+  const inR = 50 * INNER / APO;
+  const wedge = `polygon(0 0, 100% 0, ${(50 + inR).toFixed(2)}% 100%, ${(50 - inR).toFixed(2)}% 100%)`;
+  for (let k = 0; k < SIDES; k++) {
+    const a = k * 360 / SIDES, mid = -(APO + INNER) / 2;
+    addShell('wall', PANEL_W + 2, WALL_H, `rotateY(${-a}deg) translate3d(0, ${(FLOOR_Y + CEIL_Y) / 2}px, ${-APO}px)`, a);
+    addShell('floor', PANEL_W + 2, APO - INNER, `rotateY(${-a}deg) translate3d(0, ${FLOOR_Y}px, ${mid}px) rotateX(90deg)`, a, wedge);
+    addShell('ceil', PANEL_W + 2, APO - INNER, `rotateY(${-a}deg) translate3d(0, ${CEIL_Y}px, ${mid}px) rotateX(90deg)`, a, wedge);
   }
   world.appendChild(frag);
 
   slots.forEach((sl) => {
     const el = document.createElement('div');
     if (sl.kind === 'title') {
-      el.className = 'door';
-      el.innerHTML = `<div class="lintel"><p class="kicker">${esc(sl.col.kicker)}</p><h2>${esc(sl.col.wall)}</h2>
-          <p class="kr">${esc(sl.col.line)}</p><p class="count">${String(sl.col.works.length).padStart(2, '0')} WORKS</p></div>
-        <div class="jamb l"></div><div class="jamb r"></div>`;
-      el.style.width = HALL_W + 'px';
-      el.style.height = HALL_H + 'px';
-      el.style.margin = `${-HALL_H / 2}px 0 0 ${-HALL_W / 2}px`;
-      el.style.transform = `translate3d(0, ${(FLOOR_Y + CEIL_Y) / 2}px, ${sl.z}px)`;
+      el.className = 'title-wall';
+      el.innerHTML = `<p class="kicker">${esc(sl.col.kicker)}</p><h2>${esc(sl.col.wall)}</h2>
+        <p class="kr">${esc(sl.col.line)}</p><p class="count">${String(sl.col.works.length).padStart(2, '0')} WORKS</p>`;
+      el.style.transform = `rotateY(${-sl.a}deg) translate3d(0, -170px, ${-TITLE_D}px)`;
     } else {
-      el.className = 'work ' + (sl.side < 0 ? 'on-left' : 'on-right');
+      el.className = 'work';
       el.innerHTML = `<div class="halo"></div><button class="frame" data-id="${sl.w.id}" aria-label="${esc(sl.w.title)} 자세히 보기">${poster(sl.w)}</button>
         <div class="plate"><b>${esc(sl.w.title)}</b><span>${esc(sl.w.region)} · ${esc(sl.w.year)}</span></div>`;
-      const x = sl.side * (HALL_W / 2 - 95);
-      el.style.transform = `translate3d(${x}px, -90px, ${sl.z}px) rotateY(${-sl.side * 70}deg)`;
+      el.style.transform = `rotateY(${-sl.a}deg) translate3d(0, -150px, ${-WORK_D}px)`;
     }
     el.style.visibility = 'hidden';
     sl.el = el;
@@ -257,30 +257,33 @@
   setPerspective();
   addEventListener('resize', () => { setPerspective(); dirty = true; });
 
-  // camera state: cam = distance walked down the hall
-  let cam = minC - 900, target = minC, dirty = true;
-  let yaw = 0, yawT = 0, pitch = 0, pitchT = 0, stepPhase = 0, speed = 0;
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  // camera state: cam = the direction you face, in global degrees
+  let cam = minC - 50, target = minC, dirty = true;
+  let yaw = 0, yawT = 0, pitch = 0, pitchT = 0;
+
+  // how much of each year's exhibition is on the wall right now (0..1)
+  function weights() {
+    return rooms.map((r, ci) => {
+      let w = 1;
+      if (ci > 0) { const p = rooms[ci - 1]; w *= smooth(0.45, 1, (cam - p.lo) / (p.hi - p.lo)); }
+      if (ci < rooms.length - 1) w *= 1 - smooth(0, 0.55, (cam - r.lo) / (r.hi - r.lo));
+      return w;
+    });
+  }
 
   function render() {
-    const bob = Math.sin(stepPhase) * 7 * Math.min(1, speed * 0.12);
-    const sway = Math.sin(stepPhase / 2) * 6 * Math.min(1, speed * 0.12);
-    const roll = Math.sin(stepPhase / 2) * 0.25 * Math.min(1, speed * 0.12);
-    world.style.transform = `translateZ(${P}px) rotateZ(${roll}deg) rotateX(${pitch}deg) rotateY(${yaw}deg) translate3d(${-sway}px, ${-bob}px, ${cam}px)`;
-    for (const g of segs) {
-      const rz = g.z + cam;                  // < 0 means in front of the camera
-      const vis = rz - SEG / 2 < -1 && rz > -FAR;
+    const look = cam + yaw;
+    world.style.transform = `translateZ(${P}px) rotateX(${pitch}deg) rotateY(${look}deg)`;
+    for (const g of shell) {
+      const vis = Math.abs(wrap(g.a - look)) < SHELL_VIS;
       if (vis !== g.vis) { g.el.style.visibility = vis ? 'visible' : 'hidden'; g.vis = vis; }
     }
+    const W = weights();
     for (const sl of slots) {
-      const rz = sl.z + cam;
-      const near = sl.kind === 'title' ? -40 : 260;
-      const vis = rz < near && rz > -FAR;
+      const o = W[sl.ci];
+      const vis = o > 0.002 && Math.abs(wrap(sl.a - look)) < ITEM_VIS;
       if (vis !== sl.vis) { sl.el.style.visibility = vis ? 'visible' : 'hidden'; sl.vis = vis; }
-      if (!vis) continue;
-      let o = rz < -FAR + 2200 ? clamp((rz + FAR) / 2200, 0, 1) : 1;   // fade in from the far end
-      if (sl.kind === 'title' && rz > -900) o *= clamp(-rz / 900, 0, 1); // fade as you walk through
-      sl.el.style.opacity = o.toFixed(3);
+      if (vis) sl.el.style.opacity = o.toFixed(3);
     }
     updateHud();
   }
@@ -290,17 +293,13 @@
     const t = now || performance.now();
     const dt = Math.min(100, t - lastT);
     lastT = t;
-    const k = 1 - Math.pow(1 - 0.07, dt / 16.7), ky = 1 - Math.pow(1 - 0.06, dt / 16.7);
+    const k = 1 - Math.pow(1 - 0.075, dt / 16.7), ky = 1 - Math.pow(1 - 0.06, dt / 16.7);
     const d = target - cam;
-    const moving = Math.abs(d) > 0.3 || Math.abs(yawT - yaw) > 1e-3 || Math.abs(pitchT - pitch) > 1e-3 || speed > 0.05;
+    const moving = Math.abs(d) > 0.005 || Math.abs(yawT - yaw) > 1e-3 || Math.abs(pitchT - pitch) > 1e-3;
     if (moving || dirty) {
-      const prev = cam;
       cam += d * k;
       yaw += (yawT - yaw) * ky;
       pitch += (pitchT - pitch) * ky;
-      const v = Math.abs(cam - prev) / Math.max(dt, 1) * 16.7;   // px per frame
-      speed += (v - speed) * 0.2;
-      stepPhase += Math.min(v, 40) * 0.018;
       dirty = false;
       render();
     }
@@ -317,14 +316,14 @@
   }
   function updateHud() {
     let ci = 0;
-    for (const sl of slots) if (sl.kind === 'title' && sl.z + cam > -DOOR_VIEW - 200) ci = sl.ci;
+    rooms.forEach((r, i) => { if (i && cam > (rooms[i - 1].lo + rooms[i - 1].hi) / 2) ci = i; });
     $('.map .bar span').style.transform = `scaleX(${clamp((cam - minC) / (maxC - minC), 0, 1)})`;
     if (ci === curCol) return;
     curCol = ci;
     const c = COLLECTIONS[ci];
     hud.classList.add('swap');
     setTimeout(() => {
-      hudKicker.textContent = `당신은 걷고 있습니다 · ${c.kicker}`;
+      hudKicker.textContent = `둘러보는 중 · ${c.kicker}`;
       hudTitle.textContent = c.line;
       hud.classList.remove('swap');
     }, 320);
@@ -347,6 +346,9 @@
   map.insertAdjacentHTML('beforeend', '<div class="bar"><span></span></div>');
 
   function goCol(i) { target = slots.find((x) => x.kind === 'title' && x.ci === i).stop; }
+  // after a wheel or drag settles, glide to face the nearest work
+  let snapT = 0;
+  function snapSoon() { clearTimeout(snapT); snapT = setTimeout(() => { if (!drag) target = stops[currentIndex()]; }, 280); }
   function goWork(id) { const sl = slotOf.get(id); if (sl) target = sl.stop; }
   function step(dir) { const i = clamp(currentIndex() + dir, 0, stops.length - 1); target = stops[i]; }
 
@@ -360,7 +362,8 @@
     e.preventDefault();
     const dlt = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
     const unit = e.deltaMode === 1 ? 40 : 1;
-    target = clamp(target + dlt * unit * 1.6, minC - 300, maxC + 300);
+    target = clamp(target + dlt * unit * 0.07, minC - 20, maxC + 20);
+    snapSoon();
   }, { passive: false });
 
   let drag = null;
@@ -374,14 +377,14 @@
     if (!drag) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (Math.hypot(dx, dy) > 6) { drag.moved = true; stage.classList.add('dragging'); }
-    if (drag.moved) target = clamp(drag.t0 - (dy + dx) * 3, minC - 300, maxC + 300);
+    if (drag.moved) target = clamp(drag.t0 - (dx + dy * 0.5) * 0.11, minC - 20, maxC + 20);
   });
   const endDrag = (e) => {
     if (!drag) return;
     const wasMoved = drag.moved;
     drag = null;
     stage.classList.remove('dragging');
-    if (wasMoved) return;
+    if (wasMoved) { snapSoon(); return; }
     const hit = document.elementFromPoint(e.clientX, e.clientY);
     const fr = hit && hit.closest('.frame');
     if (fr) openDetail(fr.dataset.id);
@@ -561,7 +564,7 @@
     if (ci < 0) return;
     const c = COLLECTIONS[ci], n = m[2] ? parseInt(m[2], 10) - 1 : -1;
     if (n >= 0 && c.works[n]) goWork(c.works[n].id); else goCol(ci);
-    cam = target - 600;
+    cam = target - 40;
   }
   fromHash();
   addEventListener('hashchange', fromHash);
