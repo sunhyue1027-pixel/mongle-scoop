@@ -176,14 +176,11 @@
     return svg;
   }
 
-  /* ================= rotunda ================= */
-  // One round exhibition hall. You stand in the middle and turn; each year's
-  // works hang around the curved wall. Turning past the last work of a year,
-  // its works fade out and the next year's fade in on the same wall.
-  const SIDES = 24, APO = 1400, FLOOR_Y = 520, CEIL_Y = -720, WALL_H = FLOOR_Y - CEIL_Y;
-  const WORK_D = 1300, TITLE_D = 1180, INNER = 520;
-  const PANEL_W = 2 * APO * Math.tan(Math.PI / SIDES);
-  const SHELL_VIS = 64, ITEM_VIS = 66;
+  /* ================= carousel ================= */
+  // Each year's works stand on a ring that turns like a carousel; the work
+  // facing you is in front and largest. Turning past the last work of a
+  // year, its works fade out and the next year's fade in on the same ring.
+  const R = 1000, FRONT = 1800, TILT = -7, RING_Y = -250, FLOOR_Y = 470;
   let P = 1000;
 
   const world = $('#world'), viewport = $('#viewport'), stage = $('#stage');
@@ -206,30 +203,14 @@
   const minC = stops[0], maxC = stops[stops.length - 1];
   const slotOf = new Map(slots.filter((x) => x.kind === 'work').map((x) => [x.w.id, x]));
 
-  // the round shell: wall panels plus floor and ceiling wedges
-  const shell = [];
-  const frag = document.createDocumentFragment();
-  const addShell = (cls, w, h, tf, a, clip) => {
-    const el = document.createElement('div');
-    el.className = 'seg ' + cls;
-    el.style.width = w + 'px';
-    el.style.height = h + 'px';
-    el.style.margin = `${-h / 2}px 0 0 ${-w / 2}px`;
-    el.style.transform = tf;
-    if (clip) el.style.clipPath = clip;
-    el.style.visibility = 'hidden';
-    frag.appendChild(el);
-    shell.push({ el, a, vis: false });
-  };
-  const inR = 50 * INNER / APO;
-  const wedge = `polygon(0 0, 100% 0, ${(50 + inR).toFixed(2)}% 100%, ${(50 - inR).toFixed(2)}% 100%)`;
-  for (let k = 0; k < SIDES; k++) {
-    const a = k * 360 / SIDES, mid = -(APO + INNER) / 2;
-    addShell('wall', PANEL_W + 2, WALL_H, `rotateY(${-a}deg) translate3d(0, ${(FLOOR_Y + CEIL_Y) / 2}px, ${-APO}px)`, a);
-    addShell('floor', PANEL_W + 2, APO - INNER, `rotateY(${-a}deg) translate3d(0, ${FLOOR_Y}px, ${mid}px) rotateX(90deg)`, a, wedge);
-    addShell('ceil', PANEL_W + 2, APO - INNER, `rotateY(${-a}deg) translate3d(0, ${CEIL_Y}px, ${mid}px) rotateX(90deg)`, a, wedge);
-  }
-  world.appendChild(frag);
+  // soft round shadow the carousel stands on
+  const floor = document.createElement('div');
+  floor.className = 'ring-floor';
+  const FW = 2 * R + 900;
+  floor.style.width = floor.style.height = FW + 'px';
+  floor.style.margin = `${-FW / 2}px 0 0 ${-FW / 2}px`;
+  floor.style.transform = `translate3d(0, ${FLOOR_Y}px, 0) rotateX(90deg)`;
+  world.appendChild(floor);
 
   slots.forEach((sl) => {
     const el = document.createElement('div');
@@ -237,13 +218,12 @@
       el.className = 'title-wall';
       el.innerHTML = `<p class="kicker">${esc(sl.col.kicker)}</p><h2>${esc(sl.col.wall)}</h2>
         <p class="kr">${esc(sl.col.line)}</p><p class="count">${String(sl.col.works.length).padStart(2, '0')} WORKS</p>`;
-      el.style.transform = `rotateY(${-sl.a}deg) translate3d(0, -170px, ${-TITLE_D}px)`;
     } else {
       el.className = 'work';
       el.innerHTML = `<div class="halo"></div><button class="frame" data-id="${sl.w.id}" aria-label="${esc(sl.w.title)} 자세히 보기">${poster(sl.w)}</button>
         <div class="plate"><b>${esc(sl.w.title)}</b><span>${esc(sl.w.region)} · ${esc(sl.w.year)}</span></div>`;
-      el.style.transform = `rotateY(${-sl.a}deg) translate3d(0, -150px, ${-WORK_D}px)`;
     }
+    el.style.transform = `rotateY(${sl.a}deg) translateZ(${R}px)`;
     el.style.visibility = 'hidden';
     sl.el = el;
     sl.vis = false;
@@ -257,11 +237,11 @@
   setPerspective();
   addEventListener('resize', () => { setPerspective(); dirty = true; });
 
-  // camera state: cam = the direction you face, in global degrees
+  // cam = which angle of the ring faces you, in global degrees
   let cam = minC - 50, target = minC, dirty = true;
   let yaw = 0, yawT = 0, pitch = 0, pitchT = 0;
 
-  // how much of each year's exhibition is on the wall right now (0..1)
+  // how much of each year's works are on the ring right now (0..1)
   function weights() {
     return rooms.map((r, ci) => {
       let w = 1;
@@ -273,17 +253,17 @@
 
   function render() {
     const look = cam + yaw;
-    world.style.transform = `translateZ(${P}px) rotateX(${pitch}deg) rotateY(${look}deg)`;
-    for (const g of shell) {
-      const vis = Math.abs(wrap(g.a - look)) < SHELL_VIS;
-      if (vis !== g.vis) { g.el.style.visibility = vis ? 'visible' : 'hidden'; g.vis = vis; }
-    }
+    world.style.transform = `translateZ(${P - FRONT - R}px) translateY(${RING_Y}px) rotateX(${TILT + pitch}deg) rotateY(${-look}deg)`;
     const W = weights();
     for (const sl of slots) {
-      const o = W[sl.ci];
-      const vis = o > 0.002 && Math.abs(wrap(sl.a - look)) < ITEM_VIS;
+      const rel = wrap(sl.a - look), c = Math.cos(rel * Math.PI / 180);
+      const o = W[sl.ci] * (0.22 + 0.78 * smooth(0, 0.9, c));   // works at the back of the ring dim
+      const vis = W[sl.ci] > 0.002 && c > -0.05;
       if (vis !== sl.vis) { sl.el.style.visibility = vis ? 'visible' : 'hidden'; sl.vis = vis; }
-      if (vis) sl.el.style.opacity = o.toFixed(3);
+      if (vis) {
+        sl.el.style.opacity = o.toFixed(3);
+        sl.el.classList.toggle('front', Math.abs(rel) < 6);
+      }
     }
     updateHud();
   }
@@ -323,7 +303,7 @@
     const c = COLLECTIONS[ci];
     hud.classList.add('swap');
     setTimeout(() => {
-      hudKicker.textContent = `둘러보는 중 · ${c.kicker}`;
+      hudKicker.textContent = `돌려보는 중 · ${c.kicker}`;
       hudTitle.textContent = c.line;
       hud.classList.remove('swap');
     }, 320);
